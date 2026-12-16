@@ -1,0 +1,26 @@
+name: 功能建议 / Feature request
+description: 说明使用场景与期望结果 / Describe the need and desired outcome
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先阅读 docs/SUPPORTED_INTERFACES.md 的兼容边界。不要附带密钥或私人内容。
+        Review documented compatibility limits and omit private content.
+  - type: textarea
+    id: need
+    attributes:
+      label: 使用场景与问题 / Use case and problem
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望结果 / Desired outcome
+      description: 描述可观察的行为；涉及上游接口时提供官方文件或固定提交链接。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 当前做法及替代方案 / Existing approach and alternatives

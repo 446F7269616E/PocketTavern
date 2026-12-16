@@ -1,0 +1,39 @@
+name: 问题反馈 / Bug report
+description: 提供可复现的问题及已脱敏的证据 / Report reproducible behavior
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        安全问题请按 SECURITY.md 私下报告。请勿附带密钥、密码、私人聊天、完整存档或无权分发的内容。
+        Report security issues privately. Never attach credentials or private user content.
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本/构建或提交 / App version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 设备和系统版本 / Device and OS version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 提供已去除隐私且可合法分享的最小示例；兼容问题注明接口及来源版本。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期与实际行为 / Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 脱敏截图或错误 / Redacted evidence
+      description: 不要粘贴密钥、完整请求凭据或私人聊天。

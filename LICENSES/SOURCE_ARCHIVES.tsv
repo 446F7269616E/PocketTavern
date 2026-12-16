@@ -1,0 +1,11 @@
+Archive	URL	SHA256
+jquery-3.7.1.tar.gz	https://codeload.github.com/jquery/jquery/tar.gz/refs/tags/3.7.1	6150ac588f06b2bbcb277bbba6d696c296f1ee88160065a84b56e93c54fd1f64
+lodash-4.17.21.tar.gz	https://codeload.github.com/lodash/lodash/tar.gz/refs/tags/4.17.21	b06f51220fe2a6e66af19f22d787cc8d4fcb75353d8da8a30c7376d3eac58890
+marked-15.0.12.tar.gz	https://codeload.github.com/markedjs/marked/tar.gz/refs/tags/v15.0.12	2da1adfd5d17b47477dbeecdf6d9de69cbfd84558320807987406b9e7a1e8ca5
+highlight.js-11.11.1.tar.gz	https://codeload.github.com/highlightjs/highlight.js/tar.gz/refs/tags/11.11.1	e7dba866b915740cfd0df4c38f84ff17e2bdd29f39700574ab80ae484c55ff22
+zod-4.4.3.tar.gz	https://codeload.github.com/colinhacks/zod/tar.gz/refs/tags/v4.4.3	0c99f9bd3f50db939c1b43a282affdfa55bd87f0000e2d3a8f96288d0b1572b9
+yaml-2.9.1.tar.gz	https://codeload.github.com/eemeli/yaml/tar.gz/refs/tags/v2.9.1	ceb3f7cc193fe3220522c31ae0745050174d0f4975db5d2e5dd6b3f342936ccb
+ejs-3.1.10.tar.gz	https://codeload.github.com/mde/ejs/tar.gz/d3f807dea9ce904e20a47a661f2310ce9134dc2a	e2d20172645e7761d68ec3700830827ac6b3ea763e897d17034ca84b3f7923d7
+vue-3.5.44.tar.gz	https://codeload.github.com/vuejs/core/tar.gz/refs/tags/v3.5.44	ddb6e5250aeb302eb682090422b85cf7c9f5b6e1e66d5722ee218f77a749e92d
+zod-4.4.3-npm.tgz	https://registry.npmjs.org/zod/-/zod-4.4.3.tgz	ee38f17f533fd500610685a483ae2f413c26f4eb33a51684314563c8d60f279c
+yaml-2.9.1-npm.tgz	https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz	4ef6c54cf559b8a207b7b518378230805a1c84af239b14960e8c67c7d59de5d3

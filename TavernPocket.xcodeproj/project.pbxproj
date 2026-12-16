@@ -1,0 +1,1215 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		52B3459946472D4EF7F4C75A /* ChatGenerationLogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418EE74D0D404422A4075D09 /* ChatGenerationLogsView.swift */; };
+		1A4CD1A4C41347DC8F2E8F06 /* LogExportControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE886343A5BB47478C83E0BE /* LogExportControls.swift */; };
+		9913A625381B42CABE4B0F50 /* BackupSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 476957F2EA1845FA99AF3DB1 /* BackupSettingsSection.swift */; };
+		0A8EA0EBB7BD484182CDF93F /* DeveloperPresetEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B752EEFAB48D2BE1A2C917BA /* DeveloperPresetEditor.swift */; };
+		C47CB5FB0A01ECCCD8B2682E /* PresetEditingDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C81012C67DB2572F2639E78 /* PresetEditingDraft.swift */; };
+		68B7418DBB88AB7221F2FFD8 /* CharacterCardEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D3B74D125E42FF6AED65343 /* CharacterCardEditor.swift */; };
+		47BBAFAEE9CB9F5AED75A663 /* ChatGenerationLogs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 027C3290C0DA48F84189D097 /* ChatGenerationLogs.swift */; };
+		AC9EF74BC19E3D2C5744E0A9 /* WorldInfoSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F373D131E11DF87AA8FC09E /* WorldInfoSelection.swift */; };
+		13B4AAE8A1B49B2E36765905 /* DeveloperWorldBookEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB5D89F8F47E62E2A4BDEBC /* DeveloperWorldBookEditor.swift */; };
+		4658F81EC9DEB98D43BB485D /* AppStore+AssetAuthoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8EE792E27FFFD073254FBE /* AppStore+AssetAuthoring.swift */; };
+		0EC987098F6E55B98C60DB66 /* WorldBookEditingDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = E61799F4B0D18DBB6D3FA11B /* WorldBookEditingDraft.swift */; };
+		E35F5CAD6D3216996C935777 /* AppStore+CharacterAuthoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F44EA75E16229B319FF24B /* AppStore+CharacterAuthoring.swift */; };
+		A182 /* FirstLaunchCharacters.swift in Sources */ = {isa = PBXBuildFile; fileRef = B182 /* FirstLaunchCharacters.swift */; };
+		A185 /* ChatSetupProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = B185 /* ChatSetupProgress.swift */; };
+		DF70B5E1ACE28612DD6EC180 /* CharacterCardAuthoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C738DE97CE9BE35668F0762 /* CharacterCardAuthoring.swift */; };
+		A001 /* TavernPocketApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B001 /* TavernPocketApp.swift */; };
+		A002 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = B002 /* JSONValue.swift */; };
+		A003 /* TavernModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B003 /* TavernModels.swift */; };
+		A004 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B004 /* AppStore.swift */; };
+		A005 /* LocalCredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B005 /* LocalCredentialStore.swift */; };
+		A006 /* SillyTavernImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B006 /* SillyTavernImporter.swift */; };
+		A007 /* PNGCardMetadataExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B007 /* PNGCardMetadataExtractor.swift */; };
+		A008 /* PromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B008 /* PromptBuilder.swift */; };
+		A009 /* OpenAICompatibleClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B009 /* OpenAICompatibleClient.swift */; };
+		A010 /* TavernHelperRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = B010 /* TavernHelperRuntime.swift */; };
+		A011 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B011 /* RootView.swift */; };
+		A012 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B012 /* ChatView.swift */; };
+		A013 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B013 /* LibraryView.swift */; };
+		A014 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B014 /* SettingsView.swift */; };
+		A015 /* ScriptRunnerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B015 /* ScriptRunnerView.swift */; };
+		A016 /* TavernJSONDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = B016 /* TavernJSONDocument.swift */; };
+		A030 /* ImportKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = B030 /* ImportKind.swift */; };
+		A031 /* PluginModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B031 /* PluginModels.swift */; };
+		A032 /* AppStore+Chat.swift in Sources */ = {isa = PBXBuildFile; fileRef = B032 /* AppStore+Chat.swift */; };
+		A033 /* AppStore+Import.swift in Sources */ = {isa = PBXBuildFile; fileRef = B033 /* AppStore+Import.swift */; };
+		A034 /* GitHubPluginDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B034 /* GitHubPluginDownloader.swift */; };
+		CAA4E91C85F40B762865A1D3 /* PluginSourceDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CE7AF1C2558E0BE455EA03 /* PluginSourceDownloader.swift */; };
+		A035 /* NativePluginRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = B035 /* NativePluginRuntime.swift */; };
+		A036 /* PluginAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B036 /* PluginAdapter.swift */; };
+		A037 /* PluginArchiveReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B037 /* PluginArchiveReader.swift */; };
+		A038 /* PluginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B038 /* PluginManager.swift */; };
+		A039 /* CharacterListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B039 /* CharacterListView.swift */; };
+		A040 /* ImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B040 /* ImportView.swift */; };
+		A041 /* PluginsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B041 /* PluginsView.swift */; };
+		A042 /* PresetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B042 /* PresetsView.swift */; };
+		A043 /* WorldBookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B043 /* WorldBookView.swift */; };
+		A050 /* APIConnectionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B050 /* APIConnectionModels.swift */; };
+		A051 /* TavernHelperModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B051 /* TavernHelperModels.swift */; };
+		A052 /* APIConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B052 /* APIConnectionManager.swift */; };
+		A053 /* AppStore+Regex.swift in Sources */ = {isa = PBXBuildFile; fileRef = B053 /* AppStore+Regex.swift */; };
+		A054 /* TavernHelperBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B054 /* TavernHelperBridge.swift */; };
+		A055 /* APIProfileEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B055 /* APIProfileEditor.swift */; };
+		A056 /* ChatConnectionMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B056 /* ChatConnectionMenu.swift */; };
+		A057 /* RegexManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B057 /* RegexManagementView.swift */; };
+		A058 /* TavernHelperSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B058 /* TavernHelperSettingsView.swift */; };
+		A059 /* HelperBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B059 /* HelperBrowserView.swift */; };
+		A060 /* jquery-3.7.1.min.js in Resources */ = {isa = PBXBuildFile; fileRef = B060 /* jquery-3.7.1.min.js */; };
+		A061 /* lodash-4.17.21.min.js in Resources */ = {isa = PBXBuildFile; fileRef = B061 /* lodash-4.17.21.min.js */; };
+		A062 /* marked-15.0.12.umd.js in Resources */ = {isa = PBXBuildFile; fileRef = B062 /* marked-15.0.12.umd.js */; };
+		A063 /* TavernHelperBridge.js in Resources */ = {isa = PBXBuildFile; fileRef = B063 /* TavernHelperBridge.js */; };
+		A064 /* PluginSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B064 /* PluginSettingsView.swift */; };
+		A065 /* THIRD_PARTY_NOTICES.txt in Resources */ = {isa = PBXBuildFile; fileRef = B065 /* THIRD_PARTY_NOTICES.txt */; };
+		A066 /* AvatarThumbnailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B066 /* AvatarThumbnailStore.swift */; };
+		A067 /* MessagePresentationCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B067 /* MessagePresentationCache.swift */; };
+		A068 /* AppStore+Scripts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B068 /* AppStore+Scripts.swift */; };
+		A069 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B069 /* AppTheme.swift */; };
+		A070 /* MessageHTMLContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B070 /* MessageHTMLContent.swift */; };
+		A071 /* GreetingSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B071 /* GreetingSelectionView.swift */; };
+		A072 /* ChatGenerationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B072 /* ChatGenerationModels.swift */; };
+		A073 /* APIStreamingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B073 /* APIStreamingModels.swift */; };
+		A074 /* APIStreamingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B074 /* APIStreamingClient.swift */; };
+		A075 /* SSEDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B075 /* SSEDecoder.swift */; };
+		A076 /* AppStore+Generation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B076 /* AppStore+Generation.swift */; };
+		A077 /* ReasoningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B077 /* ReasoningView.swift */; };
+		A078 /* StreamingMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B078 /* StreamingMessageView.swift */; };
+		A079 /* ChatMessageVariant.swift in Sources */ = {isa = PBXBuildFile; fileRef = B079 /* ChatMessageVariant.swift */; };
+		A080 /* AppStore+Variants.swift in Sources */ = {isa = PBXBuildFile; fileRef = B080 /* AppStore+Variants.swift */; };
+		A081 /* ChatResponseControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = B081 /* ChatResponseControls.swift */; };
+		A082 /* ChatContextSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B082 /* ChatContextSheets.swift */; };
+		A083 /* CharacterScriptOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B083 /* CharacterScriptOverlay.swift */; };
+		A084 /* TavernScriptOverlay.js in Resources */ = {isa = PBXBuildFile; fileRef = B084 /* TavernScriptOverlay.js */; };
+		A085 /* SelectionIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B085 /* SelectionIndicator.swift */; };
+		A086 /* NativeWorldInfoRetriever.swift in Sources */ = {isa = PBXBuildFile; fileRef = B086 /* NativeWorldInfoRetriever.swift */; };
+		A087 /* ItemNaming.swift in Sources */ = {isa = PBXBuildFile; fileRef = B087 /* ItemNaming.swift */; };
+		A088 /* ChatAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = B088 /* ChatAppearance.swift */; };
+		A089 /* AppStore+Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = B089 /* AppStore+Appearance.swift */; };
+		A090 /* ChatTextStyler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B090 /* ChatTextStyler.swift */; };
+		A091 /* ThemeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B091 /* ThemeSettingsView.swift */; };
+		A092 /* ItemContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B092 /* ItemContentView.swift */; };
+		A17D101 /* LongTextEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B17D101 /* LongTextEditor.swift */; };
+		A093 /* LibraryEmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B093 /* LibraryEmptyStateView.swift */; };
+		A094 /* TavernRegexEngine.js in Resources */ = {isa = PBXBuildFile; fileRef = B094 /* TavernRegexEngine.js */; };
+		A095 /* ChatBackgroundStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B095 /* ChatBackgroundStore.swift */; };
+		A096 /* ChatBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B096 /* ChatBackgroundView.swift */; };
+		A097 /* AppStore+Recovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = B097 /* AppStore+Recovery.swift */; };
+		0242B4F8F9574B51BB7E831F /* BackupInstallation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 199DE894486A4023A20EE2B6 /* BackupInstallation.swift */; };
+		BF55A404D4114231ADB6BCCB /* AppBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47AAAC9B92204FB089DBAA71 /* AppBackup.swift */; };
+		45B800A17D3A4B8F97280D8C /* BackupZIP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36891A3AC52C45B6B84ED8B5 /* BackupZIP.swift */; };
+		4B78E4D463AE44AD88D7CBB3 /* LogExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56E9DB01A55943D08702A666 /* LogExport.swift */; };
+		57E0CB0C52114B66B1D616E3 /* RecycleBinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E0CB0C52114B66B1D616E4 /* RecycleBinView.swift */; };
+		A098 /* RecoverySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B098 /* RecoverySettingsView.swift */; };
+		A099 /* RootTabSwipeGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = B099 /* RootTabSwipeGesture.swift */; };
+		A110 /* ChatComposerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B110 /* ChatComposerState.swift */; };
+		A111 /* ChatTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = B111 /* ChatTools.swift */; };
+		A112 /* AppStore+MessageActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B112 /* AppStore+MessageActions.swift */; };
+		A113 /* ChatToolsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B113 /* ChatToolsSettingsView.swift */; };
+		A114 /* ChatMessageActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B114 /* ChatMessageActions.swift */; };
+		A115 /* ChatDraftPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = B115 /* ChatDraftPersistence.swift */; };
+		A116 /* GenerationFailure.swift in Sources */ = {isa = PBXBuildFile; fileRef = B116 /* GenerationFailure.swift */; };
+		A117 /* ItemContentTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B117 /* ItemContentTarget.swift */; };
+		A118 /* AppStore+ContentEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B118 /* AppStore+ContentEditing.swift */; };
+		A119 /* ChatTranscriptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B119 /* ChatTranscriptView.swift */; };
+		A120 /* GenerationRegexProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B120 /* GenerationRegexProcessor.swift */; };
+		A121 /* ChatTranscriptList.swift in Sources */ = {isa = PBXBuildFile; fileRef = B121 /* ChatTranscriptList.swift */; };
+		A122 /* ChatTranscriptLayoutContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = B122 /* ChatTranscriptLayoutContext.swift */; };
+		A123 /* NativeMarkdownContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B123 /* NativeMarkdownContent.swift */; };
+		A124 /* NativeMarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B124 /* NativeMarkdownView.swift */; };
+		A125 /* APITransportTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B125 /* APITransportTypes.swift */; };
+		A126 /* APIStreamDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B126 /* APIStreamDecoder.swift */; };
+		A127 /* ChatTranscriptScrollPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B127 /* ChatTranscriptScrollPolicy.swift */; };
+		A128 /* ChatTranscriptRenderWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B128 /* ChatTranscriptRenderWindow.swift */; };
+		A129 /* ChatMessageDocumentCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B129 /* ChatMessageDocumentCache.swift */; };
+		A130 /* CodeSyntaxHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B130 /* CodeSyntaxHighlighter.swift */; };
+		A131 /* highlight-11.11.1.min.js in Resources */ = {isa = PBXBuildFile; fileRef = B131 /* highlight-11.11.1.min.js */; };
+		A132 /* ChatDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B132 /* ChatDiagnostics.swift */; };
+		A133 /* CharacterScriptActionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B133 /* CharacterScriptActionBar.swift */; };
+		A134 /* HelperResourceExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B134 /* HelperResourceExporter.swift */; };
+		A135 /* TavernResourceExport.js in Resources */ = {isa = PBXBuildFile; fileRef = B135 /* TavernResourceExport.js */; };
+		A136 /* ScriptWindowSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B136 /* ScriptWindowSession.swift */; };
+		A137 /* HelperExternalResourceConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B137 /* HelperExternalResourceConsent.swift */; };
+		A138 /* HelperSlashPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = B138 /* HelperSlashPipeline.swift */; };
+		A139 /* TavernHostModules.js in Resources */ = {isa = PBXBuildFile; fileRef = B139 /* TavernHostModules.js */; };
+		A140 /* HelperPresetAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B140 /* HelperPresetAdapter.swift */; };
+		A141 /* TavernHelperBridge+Presets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B141 /* TavernHelperBridge+Presets.swift */; };
+		A142 /* SpeechPlaybackConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B142 /* SpeechPlaybackConfiguration.swift */; };
+		A143 /* AppStore+SpeechPlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = B143 /* AppStore+SpeechPlayback.swift */; };
+		A144 /* SpeechSynthesisClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B144 /* SpeechSynthesisClient.swift */; };
+		A145 /* SpeechPlaybackSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B145 /* SpeechPlaybackSession.swift */; };
+		A146 /* SpeechPlaybackSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B146 /* SpeechPlaybackSettingsView.swift */; };
+		A147 /* ChatSpeechPlaybackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B147 /* ChatSpeechPlaybackView.swift */; };
+		A148 /* SpeechTextContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B148 /* SpeechTextContent.swift */; };
+		A150 /* HelperResourceNetworking.swift in Sources */ = {isa = PBXBuildFile; fileRef = B150 /* HelperResourceNetworking.swift */; };
+		A151 /* TavernResourceObserver.js in Resources */ = {isa = PBXBuildFile; fileRef = B151 /* TavernResourceObserver.js */; };
+		A152 /* TavernResourceNetworking.js in Resources */ = {isa = PBXBuildFile; fileRef = B152 /* TavernResourceNetworking.js */; };
+		A153 /* CollapsibleSearchPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B153 /* CollapsibleSearchPresentation.swift */; };
+		A154 /* ChatDeletionConfirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B154 /* ChatDeletionConfirmation.swift */; };
+		A155 /* AppLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B155 /* AppLocalization.swift */; };
+		A156 /* AppDocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B156 /* AppDocumentView.swift */; };
+		A157 /* TavernLocalization.js in Resources */ = {isa = PBXBuildFile; fileRef = B157 /* TavernLocalization.js */; };
+		A158 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B158 /* Localizable.xcstrings */; };
+		A162 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B162 /* AboutView.swift */; };
+		A179 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B179 /* WelcomeView.swift */; };
+		A186 /* ChatSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B186 /* ChatSetupView.swift */; };
+		A180 /* AppLaunchPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B180 /* AppLaunchPreferences.swift */; };
+		A181 /* DebugSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B181 /* DebugSettingsView.swift */; };
+		A163 /* SpeechCredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B163 /* SpeechCredentialStore.swift */; };
+		A164 /* ScriptActionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B164 /* ScriptActionModels.swift */; };
+		A165 /* ScriptActionExecutionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B165 /* ScriptActionExecutionController.swift */; };
+		A166 /* PresetPresentationCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B166 /* PresetPresentationCache.swift */; };
+		A167 /* HelperResourceLoadProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = B167 /* HelperResourceLoadProgress.swift */; };
+		A168 /* HelperSnapshotProjectionCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B168 /* HelperSnapshotProjectionCache.swift */; };
+		A169 /* ConversationSessionCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B169 /* ConversationSessionCache.swift */; };
+		C91B77A512B942218F0AA101 /* ConversationScriptRuntimeOwner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91B77A512B942218F0AA102 /* ConversationScriptRuntimeOwner.swift */; };
+		A170 /* APIKeyField.swift in Sources */ = {isa = PBXBuildFile; fileRef = B170 /* APIKeyField.swift */; };
+		A171 /* MessageHTMLWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B171 /* MessageHTMLWebView.swift */; };
+		A172 /* AppProjectLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = B172 /* AppProjectLinks.swift */; };
+		A200 /* CompatibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200 /* CompatibilityTests.swift */; };
+		A203 /* ConversationSessionCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B203 /* ConversationSessionCacheTests.swift */; };
+		A204 /* MessageHTMLScrollTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B204 /* MessageHTMLScrollTests.swift */; };
+		A201 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B202 /* XCTest.framework */; };
+		A210 /* Tests/CoreHarness/StreamingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B210 /* Tests/CoreHarness/StreamingTests.swift */; };
+		A211 /* Tests/CoreHarness/TranscriptPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B211 /* Tests/CoreHarness/TranscriptPolicyTests.swift */; };
+		A212 /* Tests/CoreHarness/RenderingPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B212 /* Tests/CoreHarness/RenderingPolicyTests.swift */; };
+		A213 /* Tests/CoreHarness/CodeHighlighterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B213 /* Tests/CoreHarness/CodeHighlighterTests.swift */; };
+		A214 /* TavernPopup.js in Resources */ = {isa = PBXBuildFile; fileRef = B214 /* TavernPopup.js */; };
+		A183 /* StarterGuideAvatar.png in Resources */ = {isa = PBXBuildFile; fileRef = B183 /* StarterGuideAvatar.png */; };
+		A184 /* StarterCodingAvatar.png in Resources */ = {isa = PBXBuildFile; fileRef = B184 /* StarterCodingAvatar.png */; };
+		A270 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B270 /* AppIcon.icon */; };
+		A300 /* PromptTemplateRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B300 /* PromptTemplateRenderer.swift */; };
+		A301 /* PromptTemplateVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = B301 /* PromptTemplateVariables.swift */; };
+		A302 /* TavernPromptTemplates.js in Resources */ = {isa = PBXBuildFile; fileRef = B302 /* TavernPromptTemplates.js */; };
+		A303 /* ejs-3.1.10.js in Resources */ = {isa = PBXBuildFile; fileRef = B303 /* ejs-3.1.10.js */; };
+		A304 /* ejs-utils-3.1.10.js in Resources */ = {isa = PBXBuildFile; fileRef = B304 /* ejs-utils-3.1.10.js */; };
+		A305 /* ejs-3.1.10-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = B305 /* ejs-3.1.10-LICENSE.txt */; };
+		A306 /* zod-4.4.3.min.js in Resources */ = {isa = PBXBuildFile; fileRef = B306 /* zod-4.4.3.min.js */; };
+		A307 /* yaml-2.9.1.min.js in Resources */ = {isa = PBXBuildFile; fileRef = B307 /* yaml-2.9.1.min.js */; };
+		A308 /* TavernScriptHost.js in Resources */ = {isa = PBXBuildFile; fileRef = B308 /* TavernScriptHost.js */; };
+		A309 /* TavernHostData.js in Resources */ = {isa = PBXBuildFile; fileRef = B309 /* TavernHostData.js */; };
+		A310 /* HelperImportedVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = B310 /* HelperImportedVariables.swift */; };
+		A311 /* vue-3.5.44.global.prod.js in Resources */ = {isa = PBXBuildFile; fileRef = B311 /* vue-3.5.44.global.prod.js */; };
+		E6CB9E455F734CDDA2747306 /* ChatDraftNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B1D42E3CC2D4EBC8FBDE937 /* ChatDraftNote.swift */; };
+		21C88908C7BB40DCB91275AA /* AppResourcePaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD1202EB8D274794AB00430F /* AppResourcePaths.swift */; };
+		8884D46FC9C742BDA955FFCD /* AppStore+BackgroundGeneration.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC17566E90EC445E81C941C4 /* AppStore+BackgroundGeneration.swift */; };
+		BB372A50F1D04EDCA6476D57 /* ChatDraftNotebook.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4809B1E6BE546E39D5F69CB /* ChatDraftNotebook.swift */; };
+		C3BDEC756B644D999F360B8A /* ChatDraftNotebookPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6492CA3CB8394D5BA5908D50 /* ChatDraftNotebookPersistence.swift */; };
+		4F9C76BBF175464F83368B98 /* GenerationBackgroundExecution.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC1927267E25444A8CF1D11D /* GenerationBackgroundExecution.swift */; };
+		C682442EB6CA4702888DCE3D /* PluginResourcePersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A00B46B26314835B5F5EF0D /* PluginResourcePersistence.swift */; };
+		57E0CB0C52114B66B1D616E1 /* RecycleBin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E0CB0C52114B66B1D616E2 /* RecycleBin.swift */; };
+		5EF9D96AE08E4E42BA96EC66 /* StatePersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD1244D66B94F2EA8A6DE12 /* StatePersistence.swift */; };
+		179E4CD9059A4236BAF8BCB3 /* ChatDraftNotebookSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93F6F63C8642413D9D48F716 /* ChatDraftNotebookSheet.swift */; };
+		A175 /* ExternalServiceConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B175 /* ExternalServiceConsent.swift */; };
+		A176 /* ExternalServiceConsentSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B176 /* ExternalServiceConsentSection.swift */; };
+		A173 /* SillyTavern-AGPL-3.0.txt in Resources */ = {isa = PBXBuildFile; fileRef = B173 /* SillyTavern-AGPL-3.0.txt */; };
+		A177 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B177 /* PrivacyInfo.xcprivacy */; };
+		A178 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = B178 /* LICENSE */; };
+		0C5D35F78E4045B8B10BBA49 /* AppStore+GenerationRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89158F15C33A4257B2DC3F12 /* AppStore+GenerationRegistry.swift */; };
+		288EC45629394653BF70A04C /* AppStore+GenerationVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE98FD163C44AA79A442FF1 /* AppStore+GenerationVariables.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		H002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E001;
+			remoteInfo = TavernPocket;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		418EE74D0D404422A4075D09 /* ChatGenerationLogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatGenerationLogsView.swift"; sourceTree = "<group>"; };
+		BE886343A5BB47478C83E0BE /* LogExportControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LogExportControls.swift"; sourceTree = "<group>"; };
+		476957F2EA1845FA99AF3DB1 /* BackupSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BackupSettingsSection.swift"; sourceTree = "<group>"; };
+		B752EEFAB48D2BE1A2C917BA /* DeveloperPresetEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeveloperPresetEditor.swift"; sourceTree = "<group>"; };
+		5C81012C67DB2572F2639E78 /* PresetEditingDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PresetEditingDraft.swift"; sourceTree = "<group>"; };
+		4D3B74D125E42FF6AED65343 /* CharacterCardEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CharacterCardEditor.swift"; sourceTree = "<group>"; };
+		027C3290C0DA48F84189D097 /* ChatGenerationLogs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatGenerationLogs.swift"; sourceTree = "<group>"; };
+		9F373D131E11DF87AA8FC09E /* WorldInfoSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorldInfoSelection.swift"; sourceTree = "<group>"; };
+		2AB5D89F8F47E62E2A4BDEBC /* DeveloperWorldBookEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeveloperWorldBookEditor.swift"; sourceTree = "<group>"; };
+		6E8EE792E27FFFD073254FBE /* AppStore+AssetAuthoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+AssetAuthoring.swift"; sourceTree = "<group>"; };
+		E61799F4B0D18DBB6D3FA11B /* WorldBookEditingDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorldBookEditingDraft.swift"; sourceTree = "<group>"; };
+		D2F44EA75E16229B319FF24B /* AppStore+CharacterAuthoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+CharacterAuthoring.swift"; sourceTree = "<group>"; };
+		B182 /* FirstLaunchCharacters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FirstLaunchCharacters.swift"; sourceTree = "<group>"; };
+		B185 /* ChatSetupProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatSetupProgress.swift"; sourceTree = "<group>"; };
+		7C738DE97CE9BE35668F0762 /* CharacterCardAuthoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CharacterCardAuthoring.swift"; sourceTree = "<group>"; };
+		B001 /* TavernPocketApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavernPocketApp.swift; sourceTree = "<group>"; };
+		B002 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		B003 /* TavernModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavernModels.swift; sourceTree = "<group>"; };
+		B004 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		B005 /* LocalCredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCredentialStore.swift; sourceTree = "<group>"; };
+		B006 /* SillyTavernImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SillyTavernImporter.swift; sourceTree = "<group>"; };
+		B007 /* PNGCardMetadataExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PNGCardMetadataExtractor.swift; sourceTree = "<group>"; };
+		B008 /* PromptBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptBuilder.swift; sourceTree = "<group>"; };
+		B009 /* OpenAICompatibleClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAICompatibleClient.swift; sourceTree = "<group>"; };
+		B010 /* TavernHelperRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavernHelperRuntime.swift; sourceTree = "<group>"; };
+		B011 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B012 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		B013 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		B014 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B015 /* ScriptRunnerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptRunnerView.swift; sourceTree = "<group>"; };
+		B016 /* TavernJSONDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavernJSONDocument.swift; sourceTree = "<group>"; };
+		B030 /* ImportKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportKind.swift; sourceTree = "<group>"; };
+		B031 /* PluginModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginModels.swift; sourceTree = "<group>"; };
+		B032 /* AppStore+Chat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Chat.swift"; sourceTree = "<group>"; };
+		B033 /* AppStore+Import.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Import.swift"; sourceTree = "<group>"; };
+		B034 /* GitHubPluginDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubPluginDownloader.swift; sourceTree = "<group>"; };
+		46CE7AF1C2558E0BE455EA03 /* PluginSourceDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginSourceDownloader.swift; sourceTree = "<group>"; };
+		B035 /* NativePluginRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePluginRuntime.swift; sourceTree = "<group>"; };
+		B036 /* PluginAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginAdapter.swift; sourceTree = "<group>"; };
+		B037 /* PluginArchiveReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginArchiveReader.swift; sourceTree = "<group>"; };
+		B038 /* PluginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginManager.swift; sourceTree = "<group>"; };
+		B039 /* CharacterListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterListView.swift; sourceTree = "<group>"; };
+		B040 /* ImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportView.swift; sourceTree = "<group>"; };
+		B041 /* PluginsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginsView.swift; sourceTree = "<group>"; };
+		B042 /* PresetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetsView.swift; sourceTree = "<group>"; };
+		B043 /* WorldBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldBookView.swift; sourceTree = "<group>"; };
+		B050 /* APIConnectionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConnectionModels.swift; sourceTree = "<group>"; };
+		B051 /* TavernHelperModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavernHelperModels.swift; sourceTree = "<group>"; };
+		B052 /* APIConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConnectionManager.swift; sourceTree = "<group>"; };
+		B053 /* AppStore+Regex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Regex.swift"; sourceTree = "<group>"; };
+		B054 /* TavernHelperBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavernHelperBridge.swift; sourceTree = "<group>"; };
+		B055 /* APIProfileEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIProfileEditor.swift; sourceTree = "<group>"; };
+		B056 /* ChatConnectionMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatConnectionMenu.swift; sourceTree = "<group>"; };
+		B057 /* RegexManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegexManagementView.swift; sourceTree = "<group>"; };
+		B058 /* TavernHelperSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavernHelperSettingsView.swift; sourceTree = "<group>"; };
+		B059 /* HelperBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperBrowserView.swift; sourceTree = "<group>"; };
+		B060 /* jquery-3.7.1.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "jquery-3.7.1.min.js"; sourceTree = "<group>"; };
+		B061 /* lodash-4.17.21.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "lodash-4.17.21.min.js"; sourceTree = "<group>"; };
+		B062 /* marked-15.0.12.umd.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "marked-15.0.12.umd.js"; sourceTree = "<group>"; };
+		B063 /* TavernHelperBridge.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernHelperBridge.js; sourceTree = "<group>"; };
+		B064 /* PluginSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginSettingsView.swift; sourceTree = "<group>"; };
+		B065 /* THIRD_PARTY_NOTICES.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = THIRD_PARTY_NOTICES.txt; sourceTree = "<group>"; };
+		B066 /* AvatarThumbnailStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarThumbnailStore.swift; sourceTree = "<group>"; };
+		B067 /* MessagePresentationCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagePresentationCache.swift; sourceTree = "<group>"; };
+		B068 /* AppStore+Scripts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Scripts.swift"; sourceTree = "<group>"; };
+		B069 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		B070 /* MessageHTMLContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageHTMLContent.swift; sourceTree = "<group>"; };
+		B071 /* GreetingSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingSelectionView.swift; sourceTree = "<group>"; };
+		B072 /* ChatGenerationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatGenerationModels.swift; sourceTree = "<group>"; };
+		B073 /* APIStreamingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIStreamingModels.swift; sourceTree = "<group>"; };
+		B074 /* APIStreamingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIStreamingClient.swift; sourceTree = "<group>"; };
+		B075 /* SSEDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEDecoder.swift; sourceTree = "<group>"; };
+		B076 /* AppStore+Generation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Generation.swift"; sourceTree = "<group>"; };
+		B077 /* ReasoningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasoningView.swift; sourceTree = "<group>"; };
+		B078 /* StreamingMessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingMessageView.swift; sourceTree = "<group>"; };
+		B079 /* ChatMessageVariant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageVariant.swift; sourceTree = "<group>"; };
+		B080 /* AppStore+Variants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Variants.swift"; sourceTree = "<group>"; };
+		B081 /* ChatResponseControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatResponseControls.swift; sourceTree = "<group>"; };
+		B082 /* ChatContextSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatContextSheets.swift; sourceTree = "<group>"; };
+		B083 /* CharacterScriptOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterScriptOverlay.swift; sourceTree = "<group>"; };
+		B084 /* TavernScriptOverlay.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernScriptOverlay.js; sourceTree = "<group>"; };
+		B085 /* SelectionIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionIndicator.swift; sourceTree = "<group>"; };
+		B086 /* NativeWorldInfoRetriever.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeWorldInfoRetriever.swift; sourceTree = "<group>"; };
+		B087 /* ItemNaming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemNaming.swift; sourceTree = "<group>"; };
+		B088 /* ChatAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatAppearance.swift; sourceTree = "<group>"; };
+		B089 /* AppStore+Appearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Appearance.swift"; sourceTree = "<group>"; };
+		B090 /* ChatTextStyler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTextStyler.swift; sourceTree = "<group>"; };
+		B091 /* ThemeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeSettingsView.swift; sourceTree = "<group>"; };
+		B092 /* ItemContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemContentView.swift; sourceTree = "<group>"; };
+		B17D101 /* LongTextEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongTextEditor.swift; sourceTree = "<group>"; };
+		B093 /* LibraryEmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryEmptyStateView.swift; sourceTree = "<group>"; };
+		B094 /* TavernRegexEngine.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernRegexEngine.js; sourceTree = "<group>"; };
+		B095 /* ChatBackgroundStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatBackgroundStore.swift; sourceTree = "<group>"; };
+		B096 /* ChatBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatBackgroundView.swift; sourceTree = "<group>"; };
+		B097 /* AppStore+Recovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Recovery.swift"; sourceTree = "<group>"; };
+		199DE894486A4023A20EE2B6 /* BackupInstallation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BackupInstallation.swift"; sourceTree = "<group>"; };
+		47AAAC9B92204FB089DBAA71 /* AppBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppBackup.swift"; sourceTree = "<group>"; };
+		36891A3AC52C45B6B84ED8B5 /* BackupZIP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BackupZIP.swift"; sourceTree = "<group>"; };
+		56E9DB01A55943D08702A666 /* LogExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LogExport.swift"; sourceTree = "<group>"; };
+		57E0CB0C52114B66B1D616E4 /* RecycleBinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecycleBinView.swift; sourceTree = "<group>"; };
+		B098 /* RecoverySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoverySettingsView.swift; sourceTree = "<group>"; };
+		B099 /* RootTabSwipeGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabSwipeGesture.swift; sourceTree = "<group>"; };
+		B100 /* TavernPocket.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TavernPocket.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B110 /* ChatComposerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatComposerState.swift; sourceTree = "<group>"; };
+		B111 /* ChatTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTools.swift; sourceTree = "<group>"; };
+		B112 /* AppStore+MessageActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+MessageActions.swift"; sourceTree = "<group>"; };
+		B113 /* ChatToolsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatToolsSettingsView.swift; sourceTree = "<group>"; };
+		B114 /* ChatMessageActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageActions.swift; sourceTree = "<group>"; };
+		B115 /* ChatDraftPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatDraftPersistence.swift; sourceTree = "<group>"; };
+		B116 /* GenerationFailure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationFailure.swift; sourceTree = "<group>"; };
+		B117 /* ItemContentTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemContentTarget.swift; sourceTree = "<group>"; };
+		B118 /* AppStore+ContentEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+ContentEditing.swift"; sourceTree = "<group>"; };
+		B119 /* ChatTranscriptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTranscriptView.swift; sourceTree = "<group>"; };
+		B120 /* GenerationRegexProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationRegexProcessor.swift; sourceTree = "<group>"; };
+		B121 /* ChatTranscriptList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTranscriptList.swift; sourceTree = "<group>"; };
+		B122 /* ChatTranscriptLayoutContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTranscriptLayoutContext.swift; sourceTree = "<group>"; };
+		B123 /* NativeMarkdownContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeMarkdownContent.swift; sourceTree = "<group>"; };
+		B124 /* NativeMarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeMarkdownView.swift; sourceTree = "<group>"; };
+		B125 /* APITransportTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APITransportTypes.swift; sourceTree = "<group>"; };
+		B126 /* APIStreamDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIStreamDecoder.swift; sourceTree = "<group>"; };
+		B127 /* ChatTranscriptScrollPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTranscriptScrollPolicy.swift; sourceTree = "<group>"; };
+		B128 /* ChatTranscriptRenderWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTranscriptRenderWindow.swift; sourceTree = "<group>"; };
+		B129 /* ChatMessageDocumentCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageDocumentCache.swift; sourceTree = "<group>"; };
+		B130 /* CodeSyntaxHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeSyntaxHighlighter.swift; sourceTree = "<group>"; };
+		B131 /* highlight-11.11.1.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "highlight-11.11.1.min.js"; sourceTree = "<group>"; };
+		B132 /* ChatDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatDiagnostics.swift; sourceTree = "<group>"; };
+		B133 /* CharacterScriptActionBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterScriptActionBar.swift; sourceTree = "<group>"; };
+		B134 /* HelperResourceExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperResourceExporter.swift; sourceTree = "<group>"; };
+		B135 /* TavernResourceExport.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernResourceExport.js; sourceTree = "<group>"; };
+		B136 /* ScriptWindowSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptWindowSession.swift; sourceTree = "<group>"; };
+		B137 /* HelperExternalResourceConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperExternalResourceConsent.swift; sourceTree = "<group>"; };
+		B138 /* HelperSlashPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperSlashPipeline.swift; sourceTree = "<group>"; };
+		B139 /* TavernHostModules.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernHostModules.js; sourceTree = "<group>"; };
+		B140 /* HelperPresetAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperPresetAdapter.swift; sourceTree = "<group>"; };
+		B141 /* TavernHelperBridge+Presets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TavernHelperBridge+Presets.swift"; sourceTree = "<group>"; };
+		B142 /* SpeechPlaybackConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechPlaybackConfiguration.swift; sourceTree = "<group>"; };
+		B143 /* AppStore+SpeechPlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+SpeechPlayback.swift"; sourceTree = "<group>"; };
+		B144 /* SpeechSynthesisClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechSynthesisClient.swift; sourceTree = "<group>"; };
+		B145 /* SpeechPlaybackSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechPlaybackSession.swift; sourceTree = "<group>"; };
+		B146 /* SpeechPlaybackSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechPlaybackSettingsView.swift; sourceTree = "<group>"; };
+		B147 /* ChatSpeechPlaybackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSpeechPlaybackView.swift; sourceTree = "<group>"; };
+		B148 /* SpeechTextContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechTextContent.swift; sourceTree = "<group>"; };
+		B149 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B150 /* HelperResourceNetworking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperResourceNetworking.swift; sourceTree = "<group>"; };
+		B151 /* TavernResourceObserver.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernResourceObserver.js; sourceTree = "<group>"; };
+		B152 /* TavernResourceNetworking.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernResourceNetworking.js; sourceTree = "<group>"; };
+		B153 /* CollapsibleSearchPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleSearchPresentation.swift; sourceTree = "<group>"; };
+		B154 /* ChatDeletionConfirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatDeletionConfirmation.swift; sourceTree = "<group>"; };
+		B155 /* AppLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocalization.swift; sourceTree = "<group>"; };
+		B156 /* AppDocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDocumentView.swift; sourceTree = "<group>"; };
+		B157 /* TavernLocalization.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernLocalization.js; sourceTree = "<group>"; };
+		B158 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B162 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		B179 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		B186 /* ChatSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSetupView.swift; sourceTree = "<group>"; };
+		B180 /* AppLaunchPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchPreferences.swift; sourceTree = "<group>"; };
+		B181 /* DebugSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugSettingsView.swift; sourceTree = "<group>"; };
+		B163 /* SpeechCredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechCredentialStore.swift; sourceTree = "<group>"; };
+		B164 /* ScriptActionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptActionModels.swift; sourceTree = "<group>"; };
+		B165 /* ScriptActionExecutionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptActionExecutionController.swift; sourceTree = "<group>"; };
+		B166 /* PresetPresentationCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetPresentationCache.swift; sourceTree = "<group>"; };
+		B167 /* HelperResourceLoadProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperResourceLoadProgress.swift; sourceTree = "<group>"; };
+		B168 /* HelperSnapshotProjectionCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperSnapshotProjectionCache.swift; sourceTree = "<group>"; };
+		B169 /* ConversationSessionCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationSessionCache.swift; sourceTree = "<group>"; };
+		C91B77A512B942218F0AA102 /* ConversationScriptRuntimeOwner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationScriptRuntimeOwner.swift; sourceTree = "<group>"; };
+		B170 /* APIKeyField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeyField.swift; sourceTree = "<group>"; };
+		B171 /* MessageHTMLWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageHTMLWebView.swift; sourceTree = "<group>"; };
+		B172 /* AppProjectLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppProjectLinks.swift; sourceTree = "<group>"; };
+		B173 /* SillyTavern-AGPL-3.0.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSES/SillyTavern-AGPL-3.0.txt"; sourceTree = SOURCE_ROOT; };
+		B200 /* CompatibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompatibilityTests.swift; sourceTree = "<group>"; };
+		B203 /* ConversationSessionCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationSessionCacheTests.swift; sourceTree = "<group>"; };
+		B204 /* MessageHTMLScrollTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageHTMLScrollTests.swift; sourceTree = "<group>"; };
+		B201 /* TavernPocketTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TavernPocketTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B202 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
+		B210 /* Tests/CoreHarness/StreamingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/CoreHarness/StreamingTests.swift; sourceTree = SOURCE_ROOT; };
+		B211 /* Tests/CoreHarness/TranscriptPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/CoreHarness/TranscriptPolicyTests.swift; sourceTree = SOURCE_ROOT; };
+		B212 /* Tests/CoreHarness/RenderingPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/CoreHarness/RenderingPolicyTests.swift; sourceTree = SOURCE_ROOT; };
+		B213 /* Tests/CoreHarness/CodeHighlighterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/CoreHarness/CodeHighlighterTests.swift; sourceTree = SOURCE_ROOT; };
+		B214 /* TavernPopup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = TavernPopup.js; sourceTree = "<group>"; };
+		B183 /* StarterGuideAvatar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = StarterGuideAvatar.png; sourceTree = "<group>"; };
+		B184 /* StarterCodingAvatar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = StarterCodingAvatar.png; sourceTree = "<group>"; };
+		B270 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		B300 /* PromptTemplateRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PromptTemplateRenderer.swift"; sourceTree = "<group>"; };
+		B301 /* PromptTemplateVariables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PromptTemplateVariables.swift"; sourceTree = "<group>"; };
+		B302 /* TavernPromptTemplates.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "TavernPromptTemplates.js"; sourceTree = "<group>"; };
+		B303 /* ejs-3.1.10.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "ejs-3.1.10.js"; sourceTree = "<group>"; };
+		B304 /* ejs-utils-3.1.10.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "ejs-utils-3.1.10.js"; sourceTree = "<group>"; };
+		B305 /* ejs-3.1.10-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "ejs-3.1.10-LICENSE.txt"; sourceTree = "<group>"; };
+		B306 /* zod-4.4.3.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "zod-4.4.3.min.js"; sourceTree = "<group>"; };
+		B307 /* yaml-2.9.1.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "yaml-2.9.1.min.js"; sourceTree = "<group>"; };
+		B308 /* TavernScriptHost.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "TavernScriptHost.js"; sourceTree = "<group>"; };
+		B309 /* TavernHostData.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "TavernHostData.js"; sourceTree = "<group>"; };
+		B310 /* HelperImportedVariables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperImportedVariables.swift; sourceTree = "<group>"; };
+		B311 /* vue-3.5.44.global.prod.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "vue-3.5.44.global.prod.js"; sourceTree = "<group>"; };
+		3B1D42E3CC2D4EBC8FBDE937 /* ChatDraftNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatDraftNote.swift"; sourceTree = "<group>"; };
+		DD1202EB8D274794AB00430F /* AppResourcePaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppResourcePaths.swift"; sourceTree = "<group>"; };
+		BC17566E90EC445E81C941C4 /* AppStore+BackgroundGeneration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+BackgroundGeneration.swift"; sourceTree = "<group>"; };
+		B4809B1E6BE546E39D5F69CB /* ChatDraftNotebook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatDraftNotebook.swift"; sourceTree = "<group>"; };
+		6492CA3CB8394D5BA5908D50 /* ChatDraftNotebookPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatDraftNotebookPersistence.swift"; sourceTree = "<group>"; };
+		FC1927267E25444A8CF1D11D /* GenerationBackgroundExecution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GenerationBackgroundExecution.swift"; sourceTree = "<group>"; };
+		2A00B46B26314835B5F5EF0D /* PluginResourcePersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PluginResourcePersistence.swift"; sourceTree = "<group>"; };
+		57E0CB0C52114B66B1D616E2 /* RecycleBin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecycleBin.swift; sourceTree = "<group>"; };
+		7FD1244D66B94F2EA8A6DE12 /* StatePersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatePersistence.swift"; sourceTree = "<group>"; };
+		93F6F63C8642413D9D48F716 /* ChatDraftNotebookSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatDraftNotebookSheet.swift"; sourceTree = "<group>"; };
+		B175 /* ExternalServiceConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalServiceConsent.swift; sourceTree = "<group>"; };
+		B176 /* ExternalServiceConsentSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalServiceConsentSection.swift; sourceTree = "<group>"; };
+		B177 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B178 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = SOURCE_ROOT; };
+		89158F15C33A4257B2DC3F12 /* AppStore+GenerationRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+GenerationRegistry.swift"; sourceTree = "<group>"; };
+		ACE98FD163C44AA79A442FF1 /* AppStore+GenerationVariables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+GenerationVariables.swift"; sourceTree = "<group>"; };
+		B40A /* Project.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Project.xcconfig; sourceTree = SOURCE_ROOT; };
+		B40B /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/App.xcconfig; sourceTree = SOURCE_ROOT; };
+		B40C /* Tests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Tests.xcconfig; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A201 /* XCTest.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C001 = {
+			isa = PBXGroup;
+			children = (
+				C002 /* Sources/TavernPocket */,
+				C006 /* Tests/TavernPocketTests */,
+				A2897ED2512D4DC981F9DD87 /* Config */,
+				C007 /* Products */,
+				C77668CE3081F552002E81B4 /* Recovered References */,
+			);
+			sourceTree = "<group>";
+		};
+		A2897ED2512D4DC981F9DD87 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B40A /* Project.xcconfig */,
+				B40B /* App.xcconfig */,
+				B40C /* Tests.xcconfig */,
+			);
+			name = Config;
+			sourceTree = "<group>";
+		};
+		C002 /* Sources/TavernPocket */ = {
+			isa = PBXGroup;
+			children = (
+				B001 /* TavernPocketApp.swift */,
+				B149 /* Info.plist */,
+				C003 /* Models */,
+				C004 /* Services */,
+				C005 /* Views */,
+				C008 /* Resources */,
+			);
+			path = Sources/TavernPocket;
+			sourceTree = "<group>";
+		};
+		C003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5C81012C67DB2572F2639E78 /* PresetEditingDraft.swift */,
+				E61799F4B0D18DBB6D3FA11B /* WorldBookEditingDraft.swift */,
+				B182 /* FirstLaunchCharacters.swift */,
+				B185 /* ChatSetupProgress.swift */,
+				7C738DE97CE9BE35668F0762 /* CharacterCardAuthoring.swift */,
+				3B1D42E3CC2D4EBC8FBDE937 /* ChatDraftNote.swift */,
+				B164 /* ScriptActionModels.swift */,
+				B142 /* SpeechPlaybackConfiguration.swift */,
+				B128 /* ChatTranscriptRenderWindow.swift */,
+				B127 /* ChatTranscriptScrollPolicy.swift */,
+				B125 /* APITransportTypes.swift */,
+				B079 /* ChatMessageVariant.swift */,
+				B073 /* APIStreamingModels.swift */,
+				B072 /* ChatGenerationModels.swift */,
+				B110 /* ChatComposerState.swift */,
+				B117 /* ItemContentTarget.swift */,
+				B111 /* ChatTools.swift */,
+				B088 /* ChatAppearance.swift */,
+				B069 /* AppTheme.swift */,
+				B050 /* APIConnectionModels.swift */,
+				B051 /* TavernHelperModels.swift */,
+				B002 /* JSONValue.swift */,
+				B003 /* TavernModels.swift */,
+				B030 /* ImportKind.swift */,
+				B031 /* PluginModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				027C3290C0DA48F84189D097 /* ChatGenerationLogs.swift */,
+				9F373D131E11DF87AA8FC09E /* WorldInfoSelection.swift */,
+				6E8EE792E27FFFD073254FBE /* AppStore+AssetAuthoring.swift */,
+				D2F44EA75E16229B319FF24B /* AppStore+CharacterAuthoring.swift */,
+				57E0CB0C52114B66B1D616E2 /* RecycleBin.swift */,
+				7FD1244D66B94F2EA8A6DE12 /* StatePersistence.swift */,
+				2A00B46B26314835B5F5EF0D /* PluginResourcePersistence.swift */,
+				FC1927267E25444A8CF1D11D /* GenerationBackgroundExecution.swift */,
+				6492CA3CB8394D5BA5908D50 /* ChatDraftNotebookPersistence.swift */,
+				B4809B1E6BE546E39D5F69CB /* ChatDraftNotebook.swift */,
+				BC17566E90EC445E81C941C4 /* AppStore+BackgroundGeneration.swift */,
+				DD1202EB8D274794AB00430F /* AppResourcePaths.swift */,
+				B180 /* AppLaunchPreferences.swift */,
+				B155 /* AppLocalization.swift */,
+				B172 /* AppProjectLinks.swift */,
+				B150 /* HelperResourceNetworking.swift */,
+				B167 /* HelperResourceLoadProgress.swift */,
+				B168 /* HelperSnapshotProjectionCache.swift */,
+				B169 /* ConversationSessionCache.swift */,
+				C91B77A512B942218F0AA102 /* ConversationScriptRuntimeOwner.swift */,
+				B165 /* ScriptActionExecutionController.swift */,
+				B166 /* PresetPresentationCache.swift */,
+				B163 /* SpeechCredentialStore.swift */,
+				B143 /* AppStore+SpeechPlayback.swift */,
+				B144 /* SpeechSynthesisClient.swift */,
+				B145 /* SpeechPlaybackSession.swift */,
+				B148 /* SpeechTextContent.swift */,
+				B138 /* HelperSlashPipeline.swift */,
+				B140 /* HelperPresetAdapter.swift */,
+				B141 /* TavernHelperBridge+Presets.swift */,
+				B137 /* HelperExternalResourceConsent.swift */,
+				B132 /* ChatDiagnostics.swift */,
+				B134 /* HelperResourceExporter.swift */,
+				B130 /* CodeSyntaxHighlighter.swift */,
+				B126 /* APIStreamDecoder.swift */,
+				B080 /* AppStore+Variants.swift */,
+				B076 /* AppStore+Generation.swift */,
+				B075 /* SSEDecoder.swift */,
+				B074 /* APIStreamingClient.swift */,
+				B070 /* MessageHTMLContent.swift */,
+				B068 /* AppStore+Scripts.swift */,
+				B067 /* MessagePresentationCache.swift */,
+				B066 /* AvatarThumbnailStore.swift */,
+				B052 /* APIConnectionManager.swift */,
+				B053 /* AppStore+Regex.swift */,
+				B054 /* TavernHelperBridge.swift */,
+				B301 /* PromptTemplateVariables.swift */,
+				B310 /* HelperImportedVariables.swift */,
+				B300 /* PromptTemplateRenderer.swift */,
+				B004 /* AppStore.swift */,
+				B005 /* LocalCredentialStore.swift */,
+				B006 /* SillyTavernImporter.swift */,
+				B007 /* PNGCardMetadataExtractor.swift */,
+				B089 /* AppStore+Appearance.swift */,
+				B095 /* ChatBackgroundStore.swift */,
+				B097 /* AppStore+Recovery.swift */,
+				199DE894486A4023A20EE2B6 /* BackupInstallation.swift */,
+				47AAAC9B92204FB089DBAA71 /* AppBackup.swift */,
+				36891A3AC52C45B6B84ED8B5 /* BackupZIP.swift */,
+				56E9DB01A55943D08702A666 /* LogExport.swift */,
+				B118 /* AppStore+ContentEditing.swift */,
+				B120 /* GenerationRegexProcessor.swift */,
+				B123 /* NativeMarkdownContent.swift */,
+				B116 /* GenerationFailure.swift */,
+				B115 /* ChatDraftPersistence.swift */,
+				B112 /* AppStore+MessageActions.swift */,
+				B090 /* ChatTextStyler.swift */,
+				B087 /* ItemNaming.swift */,
+				B086 /* NativeWorldInfoRetriever.swift */,
+				B008 /* PromptBuilder.swift */,
+				B009 /* OpenAICompatibleClient.swift */,
+				B010 /* TavernHelperRuntime.swift */,
+				B016 /* TavernJSONDocument.swift */,
+				B032 /* AppStore+Chat.swift */,
+				B033 /* AppStore+Import.swift */,
+				B034 /* GitHubPluginDownloader.swift */,
+				46CE7AF1C2558E0BE455EA03 /* PluginSourceDownloader.swift */,
+				B035 /* NativePluginRuntime.swift */,
+				B036 /* PluginAdapter.swift */,
+				B037 /* PluginArchiveReader.swift */,
+				B038 /* PluginManager.swift */,
+				B175 /* ExternalServiceConsent.swift */,
+				89158F15C33A4257B2DC3F12 /* AppStore+GenerationRegistry.swift */,
+				ACE98FD163C44AA79A442FF1 /* AppStore+GenerationVariables.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				418EE74D0D404422A4075D09 /* ChatGenerationLogsView.swift */,
+				BE886343A5BB47478C83E0BE /* LogExportControls.swift */,
+				476957F2EA1845FA99AF3DB1 /* BackupSettingsSection.swift */,
+				B752EEFAB48D2BE1A2C917BA /* DeveloperPresetEditor.swift */,
+				4D3B74D125E42FF6AED65343 /* CharacterCardEditor.swift */,
+				2AB5D89F8F47E62E2A4BDEBC /* DeveloperWorldBookEditor.swift */,
+				93F6F63C8642413D9D48F716 /* ChatDraftNotebookSheet.swift */,
+				B170 /* APIKeyField.swift */,
+				B162 /* AboutView.swift */,
+				B179 /* WelcomeView.swift */,
+				B186 /* ChatSetupView.swift */,
+				B181 /* DebugSettingsView.swift */,
+				B156 /* AppDocumentView.swift */,
+				B153 /* CollapsibleSearchPresentation.swift */,
+				B154 /* ChatDeletionConfirmation.swift */,
+				B146 /* SpeechPlaybackSettingsView.swift */,
+				B147 /* ChatSpeechPlaybackView.swift */,
+				B136 /* ScriptWindowSession.swift */,
+				B129 /* ChatMessageDocumentCache.swift */,
+				B096 /* ChatBackgroundView.swift */,
+				B114 /* ChatMessageActions.swift */,
+				B113 /* ChatToolsSettingsView.swift */,
+				57E0CB0C52114B66B1D616E4 /* RecycleBinView.swift */,
+				B098 /* RecoverySettingsView.swift */,
+				B099 /* RootTabSwipeGesture.swift */,
+				B091 /* ThemeSettingsView.swift */,
+				B092 /* ItemContentView.swift */,
+				B17D101 /* LongTextEditor.swift */,
+				B093 /* LibraryEmptyStateView.swift */,
+				B085 /* SelectionIndicator.swift */,
+				B083 /* CharacterScriptOverlay.swift */,
+				B133 /* CharacterScriptActionBar.swift */,
+				B082 /* ChatContextSheets.swift */,
+				B081 /* ChatResponseControls.swift */,
+				B078 /* StreamingMessageView.swift */,
+				B077 /* ReasoningView.swift */,
+				B071 /* GreetingSelectionView.swift */,
+				B064 /* PluginSettingsView.swift */,
+				B055 /* APIProfileEditor.swift */,
+				B056 /* ChatConnectionMenu.swift */,
+				B057 /* RegexManagementView.swift */,
+				B058 /* TavernHelperSettingsView.swift */,
+				B059 /* HelperBrowserView.swift */,
+				B171 /* MessageHTMLWebView.swift */,
+				B011 /* RootView.swift */,
+				B012 /* ChatView.swift */,
+				B119 /* ChatTranscriptView.swift */,
+				B121 /* ChatTranscriptList.swift */,
+				B122 /* ChatTranscriptLayoutContext.swift */,
+				B124 /* NativeMarkdownView.swift */,
+				B013 /* LibraryView.swift */,
+				B014 /* SettingsView.swift */,
+				B015 /* ScriptRunnerView.swift */,
+				B039 /* CharacterListView.swift */,
+				B040 /* ImportView.swift */,
+				B041 /* PluginsView.swift */,
+				B042 /* PresetsView.swift */,
+				B043 /* WorldBookView.swift */,
+				B176 /* ExternalServiceConsentSection.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C006 /* Tests/TavernPocketTests */ = {
+			isa = PBXGroup;
+			children = (
+				B210 /* Tests/CoreHarness/StreamingTests.swift */,
+				B211 /* Tests/CoreHarness/TranscriptPolicyTests.swift */,
+				B212 /* Tests/CoreHarness/RenderingPolicyTests.swift */,
+				B213 /* Tests/CoreHarness/CodeHighlighterTests.swift */,
+				B200 /* CompatibilityTests.swift */,
+				B203 /* ConversationSessionCacheTests.swift */,
+				B204 /* MessageHTMLScrollTests.swift */,
+			);
+			path = Tests/TavernPocketTests;
+			sourceTree = "<group>";
+		};
+		C007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B100 /* TavernPocket.app */,
+				B201 /* TavernPocketTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C008 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B183 /* StarterGuideAvatar.png */,
+				B184 /* StarterCodingAvatar.png */,
+				B270 /* AppIcon.icon */,
+				B178 /* LICENSE */,
+				B173 /* SillyTavern-AGPL-3.0.txt */,
+				B158 /* Localizable.xcstrings */,
+				B157 /* TavernLocalization.js */,
+				B151 /* TavernResourceObserver.js */,
+				B152 /* TavernResourceNetworking.js */,
+				B139 /* TavernHostModules.js */,
+				B131 /* highlight-11.11.1.min.js */,
+				B084 /* TavernScriptOverlay.js */,
+				B214 /* TavernPopup.js */,
+				B065 /* THIRD_PARTY_NOTICES.txt */,
+				B060 /* jquery-3.7.1.min.js */,
+				B061 /* lodash-4.17.21.min.js */,
+				B062 /* marked-15.0.12.umd.js */,
+				B094 /* TavernRegexEngine.js */,
+				B063 /* TavernHelperBridge.js */,
+				B309 /* TavernHostData.js */,
+				B308 /* TavernScriptHost.js */,
+				B311 /* vue-3.5.44.global.prod.js */,
+				B307 /* yaml-2.9.1.min.js */,
+				B306 /* zod-4.4.3.min.js */,
+				B305 /* ejs-3.1.10-LICENSE.txt */,
+				B304 /* ejs-utils-3.1.10.js */,
+				B303 /* ejs-3.1.10.js */,
+				B302 /* TavernPromptTemplates.js */,
+				B135 /* TavernResourceExport.js */,
+				B177 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C77668CE3081F552002E81B4 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				B202 /* XCTest.framework */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E001 /* TavernPocket */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F003 /* Build configuration list for PBXNativeTarget "TavernPocket" */;
+			buildPhases = (
+				D001 /* Sources */,
+				D002 /* Frameworks */,
+				D003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TavernPocket;
+			productName = TavernPocket;
+			productReference = B100 /* TavernPocket.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E002 /* TavernPocketTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F004 /* Build configuration list for PBXNativeTarget "TavernPocketTests" */;
+			buildPhases = (
+				D004 /* Sources */,
+				D005 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				H001 /* PBXTargetDependency */,
+			);
+			name = TavernPocketTests;
+			productName = TavernPocketTests;
+			productReference = B201 /* TavernPocketTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					E001 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					E002 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = E001;
+					};
+				};
+			};
+			buildConfigurationList = F002 /* Build configuration list for PBXProject "TavernPocket" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = C001;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E001 /* TavernPocket */,
+				E002 /* TavernPocketTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A178 /* LICENSE in Resources */,
+				A173 /* SillyTavern-AGPL-3.0.txt in Resources */,
+				A177 /* PrivacyInfo.xcprivacy in Resources */,
+				A183 /* StarterGuideAvatar.png in Resources */,
+				A184 /* StarterCodingAvatar.png in Resources */,
+				A270 /* AppIcon.icon in Resources */,
+				A158 /* Localizable.xcstrings in Resources */,
+				A157 /* TavernLocalization.js in Resources */,
+				A151 /* TavernResourceObserver.js in Resources */,
+				A152 /* TavernResourceNetworking.js in Resources */,
+				A139 /* TavernHostModules.js in Resources */,
+				A131 /* highlight-11.11.1.min.js in Resources */,
+				A084 /* TavernScriptOverlay.js in Resources */,
+				A214 /* TavernPopup.js in Resources */,
+				A065 /* THIRD_PARTY_NOTICES.txt in Resources */,
+				A060 /* jquery-3.7.1.min.js in Resources */,
+				A061 /* lodash-4.17.21.min.js in Resources */,
+				A062 /* marked-15.0.12.umd.js in Resources */,
+				A094 /* TavernRegexEngine.js in Resources */,
+				A063 /* TavernHelperBridge.js in Resources */,
+				A309 /* TavernHostData.js in Resources */,
+				A308 /* TavernScriptHost.js in Resources */,
+				A311 /* vue-3.5.44.global.prod.js in Resources */,
+				A307 /* yaml-2.9.1.min.js in Resources */,
+				A306 /* zod-4.4.3.min.js in Resources */,
+				A305 /* ejs-3.1.10-LICENSE.txt in Resources */,
+				A304 /* ejs-utils-3.1.10.js in Resources */,
+				A303 /* ejs-3.1.10.js in Resources */,
+				A302 /* TavernPromptTemplates.js in Resources */,
+				A135 /* TavernResourceExport.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				52B3459946472D4EF7F4C75A /* ChatGenerationLogsView.swift in Sources */,
+				1A4CD1A4C41347DC8F2E8F06 /* LogExportControls.swift in Sources */,
+				9913A625381B42CABE4B0F50 /* BackupSettingsSection.swift in Sources */,
+				0A8EA0EBB7BD484182CDF93F /* DeveloperPresetEditor.swift in Sources */,
+				C47CB5FB0A01ECCCD8B2682E /* PresetEditingDraft.swift in Sources */,
+				68B7418DBB88AB7221F2FFD8 /* CharacterCardEditor.swift in Sources */,
+				47BBAFAEE9CB9F5AED75A663 /* ChatGenerationLogs.swift in Sources */,
+				AC9EF74BC19E3D2C5744E0A9 /* WorldInfoSelection.swift in Sources */,
+				13B4AAE8A1B49B2E36765905 /* DeveloperWorldBookEditor.swift in Sources */,
+				4658F81EC9DEB98D43BB485D /* AppStore+AssetAuthoring.swift in Sources */,
+				0EC987098F6E55B98C60DB66 /* WorldBookEditingDraft.swift in Sources */,
+				E35F5CAD6D3216996C935777 /* AppStore+CharacterAuthoring.swift in Sources */,
+				A182 /* FirstLaunchCharacters.swift in Sources */,
+				A185 /* ChatSetupProgress.swift in Sources */,
+				DF70B5E1ACE28612DD6EC180 /* CharacterCardAuthoring.swift in Sources */,
+				288EC45629394653BF70A04C /* AppStore+GenerationVariables.swift in Sources */,
+				0C5D35F78E4045B8B10BBA49 /* AppStore+GenerationRegistry.swift in Sources */,
+				A176 /* ExternalServiceConsentSection.swift in Sources */,
+				A175 /* ExternalServiceConsent.swift in Sources */,
+				179E4CD9059A4236BAF8BCB3 /* ChatDraftNotebookSheet.swift in Sources */,
+				57E0CB0C52114B66B1D616E1 /* RecycleBin.swift in Sources */,
+				5EF9D96AE08E4E42BA96EC66 /* StatePersistence.swift in Sources */,
+				C682442EB6CA4702888DCE3D /* PluginResourcePersistence.swift in Sources */,
+				4F9C76BBF175464F83368B98 /* GenerationBackgroundExecution.swift in Sources */,
+				C3BDEC756B644D999F360B8A /* ChatDraftNotebookPersistence.swift in Sources */,
+				BB372A50F1D04EDCA6476D57 /* ChatDraftNotebook.swift in Sources */,
+				8884D46FC9C742BDA955FFCD /* AppStore+BackgroundGeneration.swift in Sources */,
+				21C88908C7BB40DCB91275AA /* AppResourcePaths.swift in Sources */,
+				E6CB9E455F734CDDA2747306 /* ChatDraftNote.swift in Sources */,
+				A162 /* AboutView.swift in Sources */,
+				A179 /* WelcomeView.swift in Sources */,
+				A186 /* ChatSetupView.swift in Sources */,
+				A180 /* AppLaunchPreferences.swift in Sources */,
+				A181 /* DebugSettingsView.swift in Sources */,
+				A156 /* AppDocumentView.swift in Sources */,
+				A155 /* AppLocalization.swift in Sources */,
+				A172 /* AppProjectLinks.swift in Sources */,
+				A153 /* CollapsibleSearchPresentation.swift in Sources */,
+				A154 /* ChatDeletionConfirmation.swift in Sources */,
+				A150 /* HelperResourceNetworking.swift in Sources */,
+				A167 /* HelperResourceLoadProgress.swift in Sources */,
+				A168 /* HelperSnapshotProjectionCache.swift in Sources */,
+				A169 /* ConversationSessionCache.swift in Sources */,
+				C91B77A512B942218F0AA101 /* ConversationScriptRuntimeOwner.swift in Sources */,
+				A170 /* APIKeyField.swift in Sources */,
+				A138 /* HelperSlashPipeline.swift in Sources */,
+				A140 /* HelperPresetAdapter.swift in Sources */,
+				A141 /* TavernHelperBridge+Presets.swift in Sources */,
+				A142 /* SpeechPlaybackConfiguration.swift in Sources */,
+				A164 /* ScriptActionModels.swift in Sources */,
+				A165 /* ScriptActionExecutionController.swift in Sources */,
+				A166 /* PresetPresentationCache.swift in Sources */,
+				A163 /* SpeechCredentialStore.swift in Sources */,
+				A143 /* AppStore+SpeechPlayback.swift in Sources */,
+				A144 /* SpeechSynthesisClient.swift in Sources */,
+				A145 /* SpeechPlaybackSession.swift in Sources */,
+				A146 /* SpeechPlaybackSettingsView.swift in Sources */,
+				A147 /* ChatSpeechPlaybackView.swift in Sources */,
+				A148 /* SpeechTextContent.swift in Sources */,
+				A137 /* HelperExternalResourceConsent.swift in Sources */,
+				A136 /* ScriptWindowSession.swift in Sources */,
+				A132 /* ChatDiagnostics.swift in Sources */,
+				A130 /* CodeSyntaxHighlighter.swift in Sources */,
+				A129 /* ChatMessageDocumentCache.swift in Sources */,
+				A128 /* ChatTranscriptRenderWindow.swift in Sources */,
+				A127 /* ChatTranscriptScrollPolicy.swift in Sources */,
+				A126 /* APIStreamDecoder.swift in Sources */,
+				A125 /* APITransportTypes.swift in Sources */,
+				A085 /* SelectionIndicator.swift in Sources */,
+				A083 /* CharacterScriptOverlay.swift in Sources */,
+				A133 /* CharacterScriptActionBar.swift in Sources */,
+				A134 /* HelperResourceExporter.swift in Sources */,
+				A082 /* ChatContextSheets.swift in Sources */,
+				A081 /* ChatResponseControls.swift in Sources */,
+				A080 /* AppStore+Variants.swift in Sources */,
+				A079 /* ChatMessageVariant.swift in Sources */,
+				A078 /* StreamingMessageView.swift in Sources */,
+				A077 /* ReasoningView.swift in Sources */,
+				A076 /* AppStore+Generation.swift in Sources */,
+				A120 /* GenerationRegexProcessor.swift in Sources */,
+				A075 /* SSEDecoder.swift in Sources */,
+				A074 /* APIStreamingClient.swift in Sources */,
+				A073 /* APIStreamingModels.swift in Sources */,
+				A072 /* ChatGenerationModels.swift in Sources */,
+				A070 /* MessageHTMLContent.swift in Sources */,
+				A071 /* GreetingSelectionView.swift in Sources */,
+				A069 /* AppTheme.swift in Sources */,
+				A068 /* AppStore+Scripts.swift in Sources */,
+				A067 /* MessagePresentationCache.swift in Sources */,
+				A066 /* AvatarThumbnailStore.swift in Sources */,
+				A064 /* PluginSettingsView.swift in Sources */,
+				A055 /* APIProfileEditor.swift in Sources */,
+				A056 /* ChatConnectionMenu.swift in Sources */,
+				A057 /* RegexManagementView.swift in Sources */,
+				A058 /* TavernHelperSettingsView.swift in Sources */,
+				A059 /* HelperBrowserView.swift in Sources */,
+				A171 /* MessageHTMLWebView.swift in Sources */,
+				A052 /* APIConnectionManager.swift in Sources */,
+				A053 /* AppStore+Regex.swift in Sources */,
+				A054 /* TavernHelperBridge.swift in Sources */,
+				A301 /* PromptTemplateVariables.swift in Sources */,
+				A310 /* HelperImportedVariables.swift in Sources */,
+				A300 /* PromptTemplateRenderer.swift in Sources */,
+				A050 /* APIConnectionModels.swift in Sources */,
+				A051 /* TavernHelperModels.swift in Sources */,
+				A001 /* TavernPocketApp.swift in Sources */,
+				A002 /* JSONValue.swift in Sources */,
+				A003 /* TavernModels.swift in Sources */,
+				A004 /* AppStore.swift in Sources */,
+				A005 /* LocalCredentialStore.swift in Sources */,
+				A006 /* SillyTavernImporter.swift in Sources */,
+				A007 /* PNGCardMetadataExtractor.swift in Sources */,
+				A088 /* ChatAppearance.swift in Sources */,
+				A089 /* AppStore+Appearance.swift in Sources */,
+				A095 /* ChatBackgroundStore.swift in Sources */,
+				A096 /* ChatBackgroundView.swift in Sources */,
+				A097 /* AppStore+Recovery.swift in Sources */,
+				0242B4F8F9574B51BB7E831F /* BackupInstallation.swift in Sources */,
+				BF55A404D4114231ADB6BCCB /* AppBackup.swift in Sources */,
+				45B800A17D3A4B8F97280D8C /* BackupZIP.swift in Sources */,
+				4B78E4D463AE44AD88D7CBB3 /* LogExport.swift in Sources */,
+				57E0CB0C52114B66B1D616E3 /* RecycleBinView.swift in Sources */,
+				A098 /* RecoverySettingsView.swift in Sources */,
+				A099 /* RootTabSwipeGesture.swift in Sources */,
+				A110 /* ChatComposerState.swift in Sources */,
+				A114 /* ChatMessageActions.swift in Sources */,
+				A118 /* AppStore+ContentEditing.swift in Sources */,
+				A117 /* ItemContentTarget.swift in Sources */,
+				A116 /* GenerationFailure.swift in Sources */,
+				A115 /* ChatDraftPersistence.swift in Sources */,
+				A113 /* ChatToolsSettingsView.swift in Sources */,
+				A112 /* AppStore+MessageActions.swift in Sources */,
+				A111 /* ChatTools.swift in Sources */,
+				A090 /* ChatTextStyler.swift in Sources */,
+				A091 /* ThemeSettingsView.swift in Sources */,
+				A092 /* ItemContentView.swift in Sources */,
+				A17D101 /* LongTextEditor.swift in Sources */,
+				A093 /* LibraryEmptyStateView.swift in Sources */,
+				A087 /* ItemNaming.swift in Sources */,
+				A086 /* NativeWorldInfoRetriever.swift in Sources */,
+				A008 /* PromptBuilder.swift in Sources */,
+				A009 /* OpenAICompatibleClient.swift in Sources */,
+				A010 /* TavernHelperRuntime.swift in Sources */,
+				A011 /* RootView.swift in Sources */,
+				A012 /* ChatView.swift in Sources */,
+				A119 /* ChatTranscriptView.swift in Sources */,
+				A121 /* ChatTranscriptList.swift in Sources */,
+				A122 /* ChatTranscriptLayoutContext.swift in Sources */,
+				A123 /* NativeMarkdownContent.swift in Sources */,
+				A124 /* NativeMarkdownView.swift in Sources */,
+				A013 /* LibraryView.swift in Sources */,
+				A014 /* SettingsView.swift in Sources */,
+				A015 /* ScriptRunnerView.swift in Sources */,
+				A016 /* TavernJSONDocument.swift in Sources */,
+				A030 /* ImportKind.swift in Sources */,
+				A031 /* PluginModels.swift in Sources */,
+				A032 /* AppStore+Chat.swift in Sources */,
+				A033 /* AppStore+Import.swift in Sources */,
+				A034 /* GitHubPluginDownloader.swift in Sources */,
+				CAA4E91C85F40B762865A1D3 /* PluginSourceDownloader.swift in Sources */,
+				A035 /* NativePluginRuntime.swift in Sources */,
+				A036 /* PluginAdapter.swift in Sources */,
+				A037 /* PluginArchiveReader.swift in Sources */,
+				A038 /* PluginManager.swift in Sources */,
+				A039 /* CharacterListView.swift in Sources */,
+				A040 /* ImportView.swift in Sources */,
+				A041 /* PluginsView.swift in Sources */,
+				A042 /* PresetsView.swift in Sources */,
+				A043 /* WorldBookView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A213 /* Tests/CoreHarness/CodeHighlighterTests.swift in Sources */,
+				A212 /* Tests/CoreHarness/RenderingPolicyTests.swift in Sources */,
+				A211 /* Tests/CoreHarness/TranscriptPolicyTests.swift in Sources */,
+				A210 /* Tests/CoreHarness/StreamingTests.swift in Sources */,
+				A200 /* CompatibilityTests.swift in Sources */,
+				A203 /* ConversationSessionCacheTests.swift in Sources */,
+				A204 /* MessageHTMLScrollTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		H001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E001 /* TavernPocket */;
+			targetProxy = H002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		G001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40A /* Project.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		G002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40A /* Project.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		G003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40B /* App.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		G004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40B /* App.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		G005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40C /* Tests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		G006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40C /* Tests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		G007 /* Store Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40A /* Project.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) POCKET_TAVERN_APP_STORE";
+			};
+			name = "Store Debug";
+		};
+		G008 /* Store Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40A /* Project.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) POCKET_TAVERN_APP_STORE";
+			};
+			name = "Store Release";
+		};
+		G009 /* Store Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40B /* App.xcconfig */;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) ejs-3.1.10.js ejs-utils-3.1.10.js";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pocket Tavern";
+				POCKET_TAVERN_EDITION = AppStore;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kunruichen.tavernpocket.storepreview;
+			};
+			name = "Store Debug";
+		};
+		G00A /* Store Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40B /* App.xcconfig */;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) ejs-3.1.10.js ejs-utils-3.1.10.js";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pocket Tavern";
+				POCKET_TAVERN_EDITION = AppStore;
+			};
+			name = "Store Release";
+		};
+		G00B /* Store Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40C /* Tests.xcconfig */;
+			buildSettings = {
+			};
+			name = "Store Debug";
+		};
+		G00C /* Store Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B40C /* Tests.xcconfig */;
+			buildSettings = {
+			};
+			name = "Store Release";
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F002 /* Build configuration list for PBXProject "TavernPocket" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G001 /* Debug */,
+				G002 /* Release */,
+				G007 /* Store Debug */,
+				G008 /* Store Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F003 /* Build configuration list for PBXNativeTarget "TavernPocket" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G003 /* Debug */,
+				G004 /* Release */,
+				G009 /* Store Debug */,
+				G00A /* Store Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F004 /* Build configuration list for PBXNativeTarget "TavernPocketTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G005 /* Debug */,
+				G006 /* Release */,
+				G00B /* Store Debug */,
+				G00C /* Store Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F001 /* Project object */;
+}
