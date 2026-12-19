@@ -1,13 +1,33 @@
-# 支持 / Support
+# 帮助与反馈 / Support
 
-一般问题优先阅读 [帮助与支持](docs/zh-Hans/Help.md) / [Help & Support](docs/en/Help.md)，兼容性以[当前接口清单](docs/SUPPORTED_INTERFACES.md)为准。Pocket Tavern 是独立项目，不代表 SillyTavern 维护者提供支持。
+[English](#english) · [帮助与支持](docs/zh-Hans/Help.md) · [兼容性说明](docs/zh-Hans/Compatibility.md) · [数据存储说明](docs/zh-Hans/DataStorage.md)
 
-- 可公开讨论的问题：[GitHub Issues](https://github.com/446F7269616E/PocketTavern/issues)。
-- 无法访问仓库、账户无权限或需要发送私密信息：[doriandev2026@outlook.com](mailto:doriandev2026@outlook.com)。
-- 漏洞或凭据泄漏：按 [安全报告流程](SECURITY.md) 发送邮件，避免公开披露。
+## 选择联系渠道
 
-请提供应用版本/构建号、设备型号、iOS/iPadOS 版本、复现步骤、预期与实际行为，以及已遮挡隐私的截图或错误。兼容性问题还可提供接口名称、来源版本和可合法分享的最小示例。不要提供 API 密钥、密码、私人聊天、完整存档或有分发限制的素材。
+| 问题 | 联系方式 |
+| --- | --- |
+| 可公开讨论的故障或功能建议 | [GitHub Issues](https://github.com/446F7269616E/PocketTavern/issues) |
+| 隐私请求、无法使用 GitHub 或不宜公开的问题 | [doriandev2026@outlook.com](mailto:doriandev2026@outlook.com) |
+| 漏洞、密钥泄漏或未经授权的数据访问 | 按[安全报告流程](SECURITY.md)私下发送邮件 |
+| 第三方服务的账单、账户、额度或数据删除 | 联系对应服务商 |
 
-开发者不控制模型服务商、外部站点、角色卡作者或插件作者的服务可用性；服务商计费、密钥权限、保留政策请向相应服务商核实。不能保证所有桌面扩展、完整浏览器或服务端接口在移动端运行。
+## 报告故障
 
-English: use the [English guide](docs/en/Help.md), GitHub Issues, or the support email above. Include versions, a minimal reproduction, and redacted evidence. Use the private security process for vulnerabilities. Do not send credentials, private conversations, or content you cannot redistribute.
+请提供“设置 → 关于”中的版本、构建号、使用的版本类型、设备型号、系统版本、复现步骤、预期和实际结果。兼容性问题可补充文件类型、接口名称或来源版本。
+
+请只提供必要的已脱敏错误或有权分享的最小示例。截图和日志可能包含密钥、服务地址和聊天正文。请勿发送凭据、私人聊天、完整备份或受限素材。
+
+## English
+
+[Help & Support](docs/en/Help.md) · [Compatibility Notes](docs/en/Compatibility.md) · [Data Storage](docs/en/DataStorage.md)
+
+| Question | Where to go |
+| --- | --- |
+| Public bug reports or feature requests | [GitHub Issues](https://github.com/446F7269616E/PocketTavern/issues) |
+| Privacy requests, private matters, or no GitHub access | [doriandev2026@outlook.com](mailto:doriandev2026@outlook.com) |
+| Vulnerabilities, exposed keys, or unauthorized data access | Follow the [private reporting process](SECURITY.md#english) |
+| Third-party billing, accounts, quotas, or data deletion | Contact the service provider |
+
+For bugs, include the version and build from **Settings → About**, edition, device, OS version, steps to reproduce, and expected and actual results. For compatibility issues, add the file type, API name, or source version.
+
+Share only a redacted error or a minimal example you have permission to share. Screenshots and logs may reveal keys, endpoints, and chat text. Omit credentials, private chats, full backups, and restricted material.

@@ -1,13 +1,13 @@
 # 参与贡献 / Contributing
 
-Pocket Tavern 是 iPhone/iPad 原生客户端。开始修改前先读 [开发文档](DEVELOPMENT.md) 的模块目录及对应专题，再查看[接口清单](docs/SUPPORTED_INTERFACES.md)和[上游来源表](docs/UPSTREAM_SOURCE_MAP.md)。
+[English](#english) · [功能模块目录](DEVELOPMENT.md#功能模块目录) · [接口清单](docs/SUPPORTED_INTERFACES.md) · [上游来源表](docs/UPSTREAM_SOURCE_MAP.md)
 
 ## 提交变更
 
-1. 通过 [Issues](https://github.com/446F7269616E/PocketTavern/issues) 描述具体问题或功能；涉及隐私或安全问题请改用 [SECURITY.md](SECURITY.md) 的邮箱。
+1. 通过 [Issues](https://github.com/446F7269616E/PocketTavern/issues) 描述可公开讨论的问题或建议。隐私请求请[联系开发者](SUPPORT.md)，漏洞请[私下报告](SECURITY.md)。
 2. 从当前默认分支创建小范围分支，一个变更处理一个明确问题。保留用户数据、原始 JSON、未知字段和既有稳定标识。
-3. 保持 Models、Services、Views 与 WebKit 资源层职责清晰。可复用功能放入单一模块，避免在视图中重复解析、网络或存储逻辑。
-4. 同次修改维护 `DEVELOPMENT.md`、上游来源表、接口清单及相关专题；来源或接口范围未变也记录复核结论。涉及数据流、权限、支持方式时同步两语言产品文档。
+3. 开始前按[开发文档](DEVELOPMENT.md)定位对应专题，遵循[分层规范](DEVELOPMENT.md#分层实现规范)。可复用功能放入单一模块，避免在视图中重复解析、网络或存储逻辑。
+4. 按[文档维护规范](DEVELOPMENT.md#文档维护规范)同步模块目录、专题、上游来源表和接口清单。范围未变时更新原有复核结论。面向用户的变更按[页面分工](docs/LOCALIZATION.md#github-产品文档)同步中英文。
 5. 提交 PR，说明触发条件、最终行为、构建结果与待人工验收项。不要提交 API 密钥、聊天、角色卡私有内容、设备日志中的个人信息、签名材料或构建产物。
 
 ## 构建与验收范围
@@ -66,4 +66,10 @@ python3 scripts/check-public-index.py
 
 贡献者只提交有权提供的代码和素材；说明新增依赖及其许可。贡献适用仓库 [LICENSE](LICENSE) 明确的许可范围，不默认转移著作权。若主协议或上游许可问题仍待处理，维护者应先解决适用范围，再合入涉及再许可的贡献。
 
-English: read the development module index before editing; keep changes focused and update the source map, interface list, and relevant documentation together. Build only under the current project policy; leave runtime checks for manual review. Include provenance and license notices for third-party code, and never submit credentials or private user content.
+## English
+
+1. Use [Issues](https://github.com/446F7269616E/PocketTavern/issues) for public discussions, [support](SUPPORT.md#english) for privacy requests, and [private reporting](SECURITY.md#english) for vulnerabilities.
+2. Start a focused branch from the default branch. Read the [module index](DEVELOPMENT.md#功能模块目录) and relevant topic first. Preserve user data, unknown JSON fields, and stable identifiers.
+3. Update the relevant technical documentation, source map, and interface list. Keep the [English and Chinese guides](docs/README.md#产品文档--product-documents) in sync. Record sources and licenses for third-party contributions.
+4. For code changes, use the [unsigned build commands](#构建与验收范围) for both editions. Leave runtime checks for manual review.
+5. Before committing, review the entire staged diff and run the [public index check](#公开提交检查). Exclude credentials, private content, signing materials, and build artifacts. In your pull request, describe the behavior, build results, and remaining manual checks.

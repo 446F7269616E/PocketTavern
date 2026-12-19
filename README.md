@@ -1,52 +1,32 @@
 # Pocket Tavern
 
-[简体中文](README.zh-Hans.md)
+[简体中文](README.zh-Hans.md) · [Download](https://github.com/446F7269616E/PocketTavern/releases/latest) · [First chat](docs/en/Help.md) · [Documentation](docs/README.md)
 
-Pocket Tavern is an open-source chat app for iPhone and iPad. Import SillyTavern-compatible character cards and prompt resources, connect a model service you choose, and keep your chats and imported resources on your device.
+Pocket Tavern is a free, open-source chat app for iPhone and iPad running iOS or iPadOS 18 or later. Start with a built-in character or import a SillyTavern-compatible card. Each character can have several independent conversations.
 
-## Features
+Chats and imported resources stay in your local library. To generate a reply, connect a model service you choose. **The service receives your prompt and selected context and may charge for usage.** No Pocket Tavern account is required.
 
-- Chat with imported character cards and manage separate conversations.
-- Use presets, world books, persona cards, and regular-expression rules.
-- Connect compatible model APIs and view streaming replies.
-- Read Markdown and supported HTML content; use optional text-to-speech.
-- In the full edition, run compatible scripts and plugins.
+## Choose an edition
 
-## Editions
+Both editions support streaming replies, presets, world books, personas, regex rules, Markdown, static HTML, text to speech, and full library backups.
 
-| Capability | Pocket Tavern | Pocket Tavern + |
-| --- | --- | --- |
-| Local character cards, presets, chats, and Markdown | Yes | Yes |
-| Local static HTML rendering | Yes | Yes |
-| Interactive author JavaScript and script windows | — | Yes |
-| EJS prompt templates | — | Yes |
-| Import regex rules from local files | Yes | Yes |
-| Import compatible scripts and plugins by URL | — | Yes |
+- **Pocket Tavern** (App Store edition) renders local content and leaves author scripts disabled.
+- **Pocket Tavern +** (full edition) adds compatible scripts, plugins, interactive HTML, EJS templates, and optional external resources.
 
-The full edition can load external resources only when enabled in its settings. The App Store edition renders local content and does not run author scripts. See the [compatibility guide](docs/en/Compatibility.md) for details.
+See [Compatibility Notes](docs/en/Compatibility.md) for file formats, model protocols, and edition differences.
 
-## Requirements
+## Install and start a chat
 
-- iPhone or iPad running iOS/iPadOS 18 or later.
-- A model service and credentials if you want to generate replies. Provider access and usage may have separate terms or charges.
+1. Download the unsigned IPA for your edition and the SHA-256 checksum list from the [latest release](https://github.com/446F7269616E/PocketTavern/releases/latest). Verify the download and sign it with your certificate and provisioning profile before installation. You can also [build from source](CONTRIBUTING.md#构建与验收范围).
+2. Follow [Help & Support](docs/en/Help.md) to add a model connection. Open **Coding Assistant** to try it, or import your own character from **Chat Setup**.
 
-## Download and setup
+## Guides and support
 
-Download the unsigned App Store or Full IPA and SHA-256 checksums from the [latest GitHub release](https://github.com/446F7269616E/PocketTavern/releases/latest). Sign the IPA with your own certificate and provisioning profile before installing it on a device, or [build from source](CONTRIBUTING.md#构建与验收范围).
-
-Follow [Basic Setup](docs/en/Help.md) to connect a service, import a character, and send your first message.
-
-## Documentation
-
-- [Basic setup](docs/en/Help.md) · [Feature guide](docs/en/Features.md)
-- [Compatibility](docs/en/Compatibility.md) · [Privacy](docs/en/Privacy.md) · [Data storage](docs/en/DataStorage.md)
-- [Terms of use](docs/en/Terms.md) · [中文 README](README.zh-Hans.md)
-- [All project documentation](docs/README.md) · [Source packages and builds](docs/release/PUBLIC_RELEASE_CHECKLIST.md)
-
-## Contributing and support
-
-Read the [contribution guide](CONTRIBUTING.md) before opening a pull request. Report issues through [GitHub Issues](https://github.com/446F7269616E/PocketTavern/issues). Please remove credentials and private conversations from reports.
+- [Feature Guide](docs/en/Features.md) · [Data Storage and backups](docs/en/DataStorage.md)
+- [Privacy Policy](docs/en/Privacy.md) · [Terms of Use](docs/en/Terms.md)
+- [Get help or report a bug](SUPPORT.md#english) · [Report a vulnerability privately](SECURITY.md#english)
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Corresponding source and builds](docs/release/PUBLIC_RELEASE_CHECKLIST.md)
 
 ## License
 
-Original project code is licensed under [AGPL-3.0-only](LICENSE). Third-party components retain their respective licenses; see [third-party notices](Sources/TavernPocket/Resources/THIRD_PARTY_NOTICES.txt).
+Original contributions the project is authorized to license are available under [AGPL-3.0-only](LICENSE). See [third-party notices](Sources/TavernPocket/Resources/THIRD_PARTY_NOTICES.txt) for bundled components. Pocket Tavern is independent of SillyTavern and the model providers it supports.

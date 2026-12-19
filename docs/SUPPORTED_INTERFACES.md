@@ -317,4 +317,4 @@ APP_READY、CHARACTER_DELETED、CHARACTER_DUPLICATED、CHARACTER_EDITED、CHARAC
 
 ## 维护记录
 
-按[文档维护规范](../DEVELOPMENT.md#文档维护规范)复核接口和来源。1.0.0 文档复核未改变 Helper、RPC、事件、导入、网络、存档或权限范围。
+按[文档维护规范](../DEVELOPMENT.md#文档维护规范)复核[双语产品文档](README.md#产品文档--product-documents)中的版本差异、模型与语音授权、外部资源和备份行为。Helper、RPC、事件、导入、网络、存档及权限范围不变。

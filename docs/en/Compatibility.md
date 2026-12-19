@@ -1,27 +1,42 @@
-# Pocket Tavern — Compatibility
+# Pocket Tavern Compatibility Notes
 
-[简体中文](../zh-Hans/Compatibility.md) · [Help & Support](Help.md) · [Documentation](../README.md)
+[简体中文](../zh-Hans/Compatibility.md) · [Help & Support](Help.md) · [Feature Guide](Features.md) · [Documentation](../README.md)
 
-Updated: December 17, 2026.
+## Choose an edition
 
-The app provides a local compatibility layer for SillyTavern data formats and commonly used scripting interfaces. Imported documents retain their original JSON and unknown fields. The app's own models and services handle conversations, prompt assembly, storage and network requests.
+| Feature | Pocket Tavern (App Store) | Pocket Tavern + (full) |
+| --- | --- | --- |
+| Model connections, streaming chat, system and remote speech | Yes | Yes |
+| Local character cards, presets, world books, persona cards, themes, settings, and regex JSON | Yes | Yes |
+| Markdown, code highlighting, local static HTML/CSS | Yes | Yes |
+| Full backup import and export | Yes | Yes |
+| Remote images, styles, fonts, and media | No | With permission |
+| Author JavaScript, script windows, EJS prompt templates | No | Supported subset |
+| Script and plugin imports by URL | No | Supported sources |
 
-Both Pocket Tavern (App Store) and Pocket Tavern + (Full) support model APIs, streaming chat, and speech. The Full edition adds interactive HTML, external resources with permission, and EJS templates. The App Store edition imports local character cards, presets, worldbooks, persona cards, themes, settings, and regex rules. It also renders static HTML and CSS. The plugin, JavaScript, and scripting features below apply to the full edition.
+The App Store edition’s local rendering limits apply to content loading. Both editions can contact authorized model and speech services and open links in a browser. See the [Privacy Policy](Privacy.md) for permission details.
 
-| Area | Supported features |
+## Which files can I import?
+
+- **Character cards.** Use compatible JSON or PNG files containing `chara` or `ccv3` text metadata. Ordinary PNG images lack character definitions.
+- **Prompt resources and settings.** The app identifies these by JSON structure. It preserves source data and unknown fields and uses supported fields for prompts and display. Chat JSONL cannot be imported as a character card or a full backup.
+- **Full backups.** Under **Settings → Data Management**, choose an app-exported ZIP or a legacy `.ptbackup` file. Read [how replacement and recovery work](DataStorage.md) first.
+- **Scripts and plugins (full edition).** Supported formats include compatible script JSON, `.js`, `.mjs`, and plugin ZIPs with `manifest.json`. Use direct HTTPS links or supported public GitHub repository URLs. Import plugin ZIPs from **Plugins**. Some packages yield only standalone scripts or regex rules. Others can only be stored as snapshots.
+
+## Model and speech APIs
+
+| Use | Support |
 | --- | --- |
-| Imports | JSON/PNG character cards, presets, worldbooks, persona cards, themes, compatible scripts and plugin archives |
-| Messages and variables | Messages, reply variants, hidden state and message/script variable scopes, subject to conversation and source permissions |
-| Presets and prompts | Prompt items and ordering, common generation parameters, worldbook insertion, read-only variable macros and worldbook includes |
-| Pages and scripts | System WebKit HTML/CSS/JavaScript, common Popup options, events, module paths and a subset of Slash commands |
-| Models | OpenAI-compatible Chat Completions, Anthropic Messages and Gemini Generate Content using services you configure |
+| Text generation | OpenAI-compatible Chat Completions, Anthropic Messages, and Gemini Generate Content. Streaming and complete text responses are supported. |
+| Currently unsupported | OpenAI Responses API, multimodal input, and tool execution. A listed model may offer features the app cannot use. |
+| Remote speech | An OpenAI-compatible HTTPS `audio/speech` endpoint returning MP3. Speech uses a separate configuration from chat. |
 
-Chat scripts can register prompts for the current conversation. Native replies and Helper `generate` can place them at a chat depth or use them to activate worldbook entries. Helper `generate` also accepts per-request `injects`. `generateRaw` still takes an explicit sequence of role and content objects. See the [script compatibility notes](../PLUGIN_COMPATIBILITY.md#脚本附加提示词2026-11-22-当前).
+You can [configure a model manually](Help.md) if the service has no catalog. Each connection can customize authentication, output limits, message processing, and sampling settings. Seed, top-k, stop sequences, and reasoning parameters depend on the protocol. The app can display supported reasoning formats and omits historical native thinking blocks from subsequent requests.
 
-Compatibility is limited to the implemented features. Full desktop pages, server extensions, complete STScript, tool execution and private interfaces of other extensions require separate adaptation. External resources in the full edition, model generation and remote speech follow their respective permission settings. The App Store edition renders local content.
+## Why can the same resources produce different results?
 
-Prompt assembly includes explicitly configured chat/example separators and the character's depth note. Missing enabled custom prompt definitions cause a preparation error. Seed, top-k and stop sequences depend on the selected protocol; Claude/Gemini move only leading system messages into a separate system field, with later system messages kept in place as user messages. This role adaptation does not preserve all independent system-message semantics. Worldbook selection supports recursive scanning, competition between entries in the same group, and a locally estimated token budget. The estimate can differ from the model provider’s token count.
+- **Message roles.** Default settings preserve message boundaries. With system prompt extraction enabled, Claude and Gemini move only consecutive leading `system` messages to the system field. Later `system` messages are sent in place as `user` messages.
+- **Prompts and world books.** The app supports prompt order, chat and example separators, character depth notes, read-only variable macros, and world book includes. Missing definitions for enabled custom prompts stop request preparation. World books support recursive matching, selection within groups, and a locally estimated token budget. Estimates may differ from provider counts.
+- **Scripts (full edition).** The app supports subsets of Helper, events, Popup, Slash commands, and module paths. Chat scripts can register additional prompts. `generate` accepts per-request `injects`, named presets, and history limits. `generateRaw` uses the supplied message sequence. Complete desktop pages, server extensions, full STScript, and private extension interfaces require separate adaptation.
 
-Each API connection can explicitly choose authentication, manual model configuration, output-token fields, message post-processing and sampling omission. Defaults retain the existing message boundaries. Orange indicates that the manual configuration passed a local check. Sending requires permission to share data with the service. The light turns green after the first successful reply. Reasoning options use public provider formats or explicit settings; an unknown gateway does not receive guessed thinking fields. Helper generation supports a one-request named preset and strict history limits; generation-request listeners can modify the configuration before it is sent. Unsupported generation options fail explicitly. Public reasoning response formats are accepted without replaying historical native thinking blocks.
-
-This project is independently maintained and is not affiliated with or endorsed by the named projects or model providers. Names identify compatibility targets. See the [interface list](../SUPPORTED_INTERFACES.md) for conditions and the [third-party notices](../../Sources/TavernPocket/Resources/THIRD_PARTY_NOTICES.txt) for bundled library licenses.
+For implementation details in Chinese, see the [interface list](../SUPPORTED_INTERFACES.md), [model protocols](../API_CONNECTIONS.md), and [plugin compatibility guide](../PLUGIN_COMPATIBILITY.md).

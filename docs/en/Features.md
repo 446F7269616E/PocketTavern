@@ -1,94 +1,50 @@
-# Pocket Tavern — Feature Guide
+# Pocket Tavern Feature Guide
 
-[简体中文](../zh-Hans/Features.md) · [Basic setup](Help.md) · [All documentation](../README.md)
+[简体中文](../zh-Hans/Features.md) · [Help & Support](Help.md) · [Compatibility Notes](Compatibility.md) · [Documentation](../README.md)
 
-Pocket Tavern organizes its main areas as **Chats**, **Presets**, **Plugins**, and **Settings**. Available features depend on the edition; the [compatibility guide](Compatibility.md) describes format and runtime limits.
+Start with [your first message](Help.md#send-your-first-message) to connect a model. Both editions have **Chats**, **Presets**, and **Settings**. The third tab is **Regex** in the App Store edition and **Plugins** in the full edition.
 
-## Chats
+## Manage chats
 
-### Conversations
+- **Start or switch chats.** Choose a character in the library and create a chat. Tap the chat title to start or switch between independent conversations with that character. Use the top controls to change presets, API connections, and models or to open regex rules and world books.
+- **Find a conversation.** Search by title, character name, or the preview of the last visible message. Touch and hold a chat to pin, rename, or move it to the Recycle Bin.
+- **Read and edit.** Replies can appear as they stream in. Scroll up to read history and tap **Latest Message** to return. Switch between alternate greetings or reply versions. Edit, copy, favorite, delete, or branch from a message.
+- **Reuse text.** Save passages in **Draft Notebook** and append them to the input field. Unsent input is saved separately for each chat.
+- **Set shortcuts.** In **Settings → Chat Shortcuts**, assign the left and right controls to actions such as Favorite Messages, Draft Notebook, persona selection, or Read Aloud. Generation Logs becomes available when logging is on.
 
-- Each character can have multiple independent chats. Create a chat from the character library, switch between chats for that character, or use the chat title menu to manage the current conversation.
-- Search the chat list, pin or rename a conversation, and move it to the Recycle Bin. Restore deleted conversations from **Settings → Recycle Bin**.
-- Choose the preset and API connection/model from the chat controls. Character chats also provide shortcuts for regex rules and the world book; the full edition includes script tools.
-- Replies can stream as the selected model sends them. Scroll up to read earlier messages and use **Latest Message** to return to the newest reply.
-- When a character has alternate greetings, the message navigation control can switch greetings. Assistant replies can keep multiple response versions. Available message actions include editing, copying, bookmarking, branching, and deleting.
-- The Draft Notebook stores reusable text that you can edit and append to the current input. Bookmarks provide a list that jumps back to the saved message.
+## Build a prompt
 
-### Display and reading
+| Resource | How to use it |
+| --- | --- |
+| Character card | Defines the character, description, and greetings. Import and manage cards in the character library. |
+| Persona card | Defines your identity in the conversation. Manage personas in **Settings → Persona Card** or switch within a chat. |
+| Preset | Import prompts and generation settings in **Presets**. Choose **No Preset** in a chat to skip them. |
+| World book | Stores background information. Open it in a character chat to choose the books or entries used for matching. |
+| Regex rules | Process input, replies, or displayed text according to the rule settings. Both editions import regex JSON from Files. |
 
-- Messages support Markdown and syntax-colored code. HTML rendering follows the selected edition and content settings; the App Store edition renders local static HTML.
-- Use the optional Read Aloud tool for a character reply. System speech works on device; remote speech uses a separately configured service and permission.
-- Chat appearance settings control colors, text size, spacing, and optional photo backgrounds. These display choices do not change the prompt sent to a model.
+Turn on **Developer Mode** under **Settings → Developer Options** to edit existing resources. To create or duplicate custom resources or use the full preset editor, also enable **Allow Custom Content Creation**.
 
-## Presets and prompt resources
+## Use scripts and plugins in the full edition
 
-- Import compatible preset files from the Presets library and select one for a chat. Presets provide prompt settings and generation options used when preparing a request.
-- Import world books and choose which books or entries are active for prompt assembly. The world book shortcut is available from a character chat.
-- Import persona cards and choose the identity to use in a chat.
-- Existing resources can be edited in Developer Mode. Creating or copying custom cards, presets, world books, or persona cards also requires **Allow Custom Content Creation**.
-- Imported files can contain fields beyond the parts currently used by Pocket Tavern. See [compatibility](Compatibility.md) for the supported behavior.
+1. Open **Plugins** and use the add button to import a file, or enter a source address under **Script Management → Import from URL**.
+2. Check the source and permissions before enabling trusted content. Manage scripts and rules by character, preset, global library, or plugin.
+3. Character script buttons appear above the input field. Open the floating window from the chat toolbar or a preset’s own window from **Presets**. To stop using a script, disable it in Script Management.
 
-## Plugins and scripts
+Scripts can run automatically and access chats. Review [script permissions and networking](Privacy.md#scripts-and-plugins-in-the-full-edition) before enabling them.
 
-### Full edition
+## Adjust display, speech, and background reception
 
-- Open **Plugins** to manage compatible scripts, regex rules, and extensions. Use the add button or **Plugins → Script Management → Import via URL** to import a supported JavaScript or MJS file, regex JSON, or a plugin ZIP with a manifest.
-- After importing an item, choose whether to enable it. Scripts and rules are organized by their source, such as a character, preset, global library, or plugin.
-- Character script buttons appear above the chat input. The chat toolbar can open a compatible script window; a preset can open its own window from the Presets library.
-- Settings control interactive content and external resource loading. Imported scripts are executable code; review the source and enable only content you trust.
+Find these controls in **Settings**.
 
-### App Store edition
+| Section | Options |
+| --- | --- |
+| Appearance & Themes | Colors, message and input backgrounds, text size, line spacing, and a photo background with adjustable blur. Appearance does not change prompts. |
+| Chat & Display (App Store) or Chat & Scripts (full) | Markdown, code, and HTML display. The full edition adds script and external resource controls. **Keep Receiving in Background** requests limited background time. The system decides how long it lasts. |
+| Text to Speech | System speech is the default. For remote speech, enter the endpoint, model, voice, and any required key. Grant separate permission before previewing text or reading replies aloud. |
+| App Language | Opens system language settings for the app. Choose English or Simplified Chinese. |
 
-- The App Store edition does not run author JavaScript or download plugins by URL. Use the **Regex** page to import regex JSON from Files.
-- Its rendering settings cover Markdown and local static HTML.
+## Manage data and get help
 
-## Settings
+Edit services in **Settings → API Connections**. Model keys appear as dots after a successful connection or when you reopen a saved profile. To replace a key, tap the clear button on the right, enter the new key, and save.
 
-Open **Settings** to manage connections, chat behavior, appearance, and app data.
-
-### API Connections
-
-Add and edit model-service endpoints, credentials, and model selection. The app can load a service's model catalog or use a manually configured model when the service does not provide a catalog. Review the recipient and enable data sharing before requesting a catalog or sending a prompt. Connection authorization is managed per service.
-
-The key appears as dots after a successful connection and when you reopen a saved profile. Use the clear button on the right to enter a replacement, then save.
-
-### Persona Cards
-
-Manage locally imported persona cards and choose the active persona for chats.
-
-### Appearance and Theme
-
-Adjust theme colors, message and input backgrounds, text size, and line spacing. You can select a photo background and adjust its blur. These settings affect presentation only.
-
-### Chat and Scripts / Chat and Display
-
-- **Pocket Tavern +** provides chat and script controls, including interactive content and external resource settings.
-- **Pocket Tavern** provides local chat display options, including Markdown and static HTML rendering.
-- **Keep Receiving in Background** asks iOS for limited background time while a reply is unfinished. iOS controls how long the app can continue in the background.
-
-### Chat Quick Tools
-
-Choose actions for the left and right chat shortcuts. Available actions include message navigation, Draft Notebook, persona selection, Read Aloud, and edition-specific tools such as script windows or generation logs.
-
-### Text-to-Speech
-
-System speech is the default and runs on device. An optional OpenAI-compatible MP3 service can be configured with its own endpoint, model, voice, and optional credential. Remote synthesis requires separate permission; previewing or playing a reply sends the selected text to that service.
-
-### App Language, Recycle Bin, and About
-
-- **App Language** opens the iOS language settings for Pocket Tavern. The interface supports English and Simplified Chinese.
-- **Recycle Bin** lets you restore removed chats and resources or permanently empty the bin.
-- **About** links to project information, support, compatibility, privacy, data storage, terms, and license notices.
-
-### Developer Options and Data Management
-
-- **Developer Mode** enables editing of existing resources. **Allow Custom Content Creation** separately enables creating custom resources. **Generation Logs** adds local diagnostics for the current app session.
-- Open **Developer Options → Runtime Logs** or the generation logs for a chat to export one or more records.
-- **Data Management** lets you [export and import ZIP backups](DataStorage.md).
-- **Restore Default Settings** resets preferences while keeping chats, imported resources, connections, and saved credentials.
-- **Delete All Data** removes app-managed user data and saved credentials. Review the [data storage guide](DataStorage.md) before using it.
-
-## Related documentation
-
-[Basic setup](Help.md) · [Compatibility](Compatibility.md) · [Privacy](Privacy.md) · [Data storage](DataStorage.md) · [Terms of use](Terms.md)
+Restore documents under **Settings → Recycle Bin**. Use **Settings → Data Management** to back up, move, or reset your library. See [Data Storage](DataStorage.md) for the effects of each action and how to export logs. Open **Settings → About** to find the version and build number, read documentation and license notices, or [contact the developer](../../SUPPORT.md).

@@ -28,6 +28,17 @@
 
 [产品文档目录](README.md#产品文档--product-documents)维护两种语言的页面配对。应用由 [AppProjectLinks](../Sources/TavernPocket/Services/AppProjectLinks.swift) 生成默认分支 `main` 上的链接。界面语言以 zh 开头时使用 `zh-Hans`，其他语言回退到 `en`。旧版本沿用相同的文件名和路径。
 
+| 文件 | 负责内容 | 核对依据 |
+| --- | --- | --- |
+| `Help.md` | 首次对话、目录与手动配置、常见问题 | [首次建库与聊天入门](NAVIGATION_AND_SETTINGS.md#聊天入门)、[连接状态](API_CONNECTIONS.md#手动网络契约) |
+| `Features.md` | 日常操作和设置入口，从帮助与文档目录进入 | [设置层级](NAVIGATION_AND_SETTINGS.md#设置层级)、[编辑权限](DEVELOPER_AUTHORING.md) |
+| `Compatibility.md` | 双版本对照、文件和协议支持范围 | [接口清单](SUPPORTED_INTERFACES.md) |
+| `DataStorage.md` | 文件位置、备份、覆盖、回收站和重置 | [资源存储](RESOURCE_STORAGE.md)、[恢复操作](APPEARANCE_AND_RECOVERY.md) |
+| `Privacy.md` | 发送时机、接收方、授权范围、保留与删除、隐私请求 | [模型](API_CONNECTIONS.md)、[语音](SPEECH_PLAYBACK.md)、[外部资源](RUNTIME_RESOURCE_LOADING.md#外部资源的单一授权)及[存储](RESOURCE_STORAGE.md) |
+| `Terms.md` | 使用责任、费用、内容权利与软件许可 | [项目许可](../LICENSE)、[发行授权](release/LICENSING_REVIEW.md) |
+
+界面名称取自 `AppDocument` 和字符串目录。支持地址与 `AppProjectLinks.contact` 保持一致。公开反馈、隐私请求和漏洞报告分别指向[支持渠道](../SUPPORT.md)、隐私政策与[安全报告](../SECURITY.md)。
+
 ## 后续语言与维护
 
 1. 在 String Catalog 增加语言并补齐文本、插值、复数及欢迎页的公共说明；同步工程已知语言和 `Info.plist`。

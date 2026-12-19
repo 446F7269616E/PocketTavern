@@ -2,15 +2,24 @@
 
 ## [1.0.0](https://github.com/446F7269616E/PocketTavern/releases/tag/v1.0.0) · 2026-12-17
 
-- 在数据管理中导出和导入整库 ZIP 备份。备份范围与恢复方式见[数据存储](docs/zh-Hans/DataStorage.md)。
-- 运行日志和聊天生成日志支持单条或多选导出。开发者模式增加长文本编辑入口。
-- 聊天列表使用最后一条可见消息的预览，支持按会话标题、角色名和预览搜索。调整聊天导航、快捷工具与分屏布局。
-- 支持本机检查手动模型配置。已保存的聊天连接密钥默认遮挡。
-- 改进批量响应分片的处理和脚本事件交付，减少流式显示与资料保存时的重复工作。
+- 在“数据管理”中[导出和导入整库 ZIP 备份](docs/zh-Hans/DataStorage.md)。运行日志和生成日志支持单条或多选导出。
+- 聊天列表可按标题、角色名和最后一条可见消息的预览搜索。调整聊天导航、快捷工具与分屏布局。
+- 支持本机检查手动模型配置。已保存的模型密钥默认遮挡。开发者模式增加长文本编辑入口。
+- 改进批量响应分片和脚本事件交付，减少流式显示和保存资料时的重复工作。
 
-## 早期版本 · 2026-12-12
+### English
 
-- 首次提供完整版和商店版未签名 IPA。
-- 首次启动可阅读并确认双语条款与隐私政策，在“聊天入门”配置模型连接并导入角色、预设和人设卡。
-- 支持模型流式回复、回复版本、消息收藏与分支、草稿本、后台接收、回收站与语音朗读。
-- 完整版支持交互脚本和插件。模型与远程语音按接收方分别管理发送授权。
+- [Export and import full ZIP backups](docs/en/DataStorage.md) in Data Management. Export individual or selected runtime and generation logs.
+- Search chats by title, character name, or the last visible message preview. Updated chat navigation, shortcuts, and split layouts.
+- Check manual model settings locally. Saved model keys are masked by default. Developer Mode adds a long-text editor.
+- Improved handling of batched response chunks and script events, with less repeated work during streaming and saves.
+
+## 早期版本 / Earlier releases · 2026-12-12
+
+- 首次提供完整版和商店版未签名 IPA。首次启动可阅读双语条款与隐私政策，通过“聊天入门”配置连接和导入资料。
+- 支持流式回复、多版本回复、消息收藏与分支、草稿本、后台接收、回收站和语音朗读。完整版另支持交互脚本和插件。模型和远程语音分别授权。
+
+### English summary
+
+- First unsigned IPAs for both editions. First launch includes bilingual terms and privacy information, followed by Chat Setup for connections and imports.
+- Introduced streaming, reply versions, favorites, branches, Draft Notebook, background reception, the Recycle Bin, and speech. The full edition adds interactive scripts and plugins. Models and remote speech use separate permissions.

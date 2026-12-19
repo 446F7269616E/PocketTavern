@@ -1,11 +1,29 @@
-# 安全问题报告 / Security reporting
+# 安全问题报告 / Security Reporting
 
-请使用[支持流程](SUPPORT.md)中的私下联系渠道发送邮件，主题注明 `Pocket Tavern security report`。请勿在公开 Issues 或 PR 中披露尚未处理的漏洞、真实密钥或私人聊天。
+[English](#english) · [一般问题与支持](SUPPORT.md)
 
-建议提供受影响的版本或提交、设备与系统版本、预期和实际行为、最小复现步骤及影响范围。只发送您有权分享且已移除敏感信息的示例。不要附带访问令牌、API 密钥、签名材料、完整聊天档案或未经许可的角色卡。
+请将安全问题私下发送至 [doriandev2026@outlook.com](mailto:doriandev2026@outlook.com)，邮件主题使用 `Pocket Tavern security report`。请勿在公开 Issue 或 Pull Request 中披露尚未修复的漏洞或真实凭据。
 
-报告范围包括凭据泄漏、跨会话或跨来源数据访问、未授权原生桥调用、导入文件处理与外部资源控制缺陷。第三方服务自身的问题应同时报告相应维护者；本项目的集成问题仍可报告本邮箱。导入脚本具有明示的聊天、变量或设置能力，具体边界见[接口清单](docs/SUPPORTED_INTERFACES.md)和[隐私政策](docs/zh-Hans/Privacy.md)。
+报告范围包括凭据泄漏、跨会话或跨来源访问、未经授权的原生接口调用、导入文件处理和外部资源控制问题。脚本的正常权限见[隐私政策](docs/zh-Hans/Privacy.md)和[接口清单](docs/SUPPORTED_INTERFACES.md)。第三方服务自身的问题请联系相应维护者，涉及本应用的集成问题请发至上述邮箱。
 
-目前没有承诺固定响应时限、漏洞奖励计划或长期维护分支。请在首次报告中说明是否同意后续联系以及建议的披露安排；修复与披露时间按实际影响协商，不承诺尚未提供的服务。
+请提供以下信息。
 
-English: report security issues privately using the contact channel in [SUPPORT.md](SUPPORT.md), with an affected version/commit, minimal reproduction, expected impact, and redacted evidence. Do not post unpatched vulnerabilities or secrets in Issues. No fixed response SLA, bounty, or maintained release branch is currently promised.
+- 受影响的版本或提交、设备和系统版本。
+- 最小复现步骤、预期结果、实际行为和影响范围。
+- 是否愿意接受后续联系，以及建议的披露安排。
+
+只附上有权分享且已脱敏的示例。请勿发送密钥、访问令牌、签名材料、私人聊天、完整存档或未经许可的角色卡。修复与披露时间按影响协商。目前没有固定响应时限、漏洞奖励计划或长期维护分支。
+
+## English
+
+Email [doriandev2026@outlook.com](mailto:doriandev2026@outlook.com) privately with the subject `Pocket Tavern security report`. Keep unpatched vulnerabilities and real credentials out of public issues and pull requests.
+
+Report exposed credentials, access across chats or sources, unauthorized native calls, import handling flaws, or failures of external resource controls. The [Privacy Policy](docs/en/Privacy.md) and [interface list](docs/SUPPORTED_INTERFACES.md) describe intended script access. Contact the relevant maintainer about flaws in a third-party service. Report issues with the app’s integration here.
+
+Please include the following information.
+
+- Affected version or commit, device, and OS version.
+- Minimal reproduction steps, expected result, actual behavior, and impact.
+- Whether you welcome follow-up and your suggested disclosure arrangements.
+
+Only attach redacted examples you have permission to share. Omit keys, tokens, signing material, private chats, full archives, and unauthorized cards. Fix and disclosure timing depend on impact. There is no fixed response deadline, bounty program, or long-term maintenance branch.

@@ -4,7 +4,7 @@
 
 引用说明数据格式、字段或有限的接口与行为契约。本地实现和实际支持范围以对应模块及[接口清单](SUPPORTED_INTERFACES.md)为准。随包第三方库和授权记录见[第三方集成说明](release/THIRD_PARTY_INTEGRATIONS.md)及[随包通知](../Sources/TavernPocket/Resources/THIRD_PARTY_NOTICES.txt)。
 
-整库 ZIP 与内层 `.ptbackup` 格式、日志 JSON 导出、聊天列表样式及 API 密钥遮挡均为应用本地功能。1.0.0 复核后，上游基线与随包依赖范围保持不变。
+整库 ZIP 与内层 `.ptbackup` 格式、日志 JSON 导出、聊天列表样式、API 密钥遮挡及服务发送授权均为应用本地功能。[双语产品文档](README.md#产品文档--product-documents)所述功能已按此映射复核，上游基线与随包依赖范围保持不变。
 
 | 功能域 | 本地实现入口 | SillyTavern 源码 | 参照范围 |
 | --- | --- | --- | --- |
