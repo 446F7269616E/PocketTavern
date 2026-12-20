@@ -1,5 +1,13 @@
 # MVU 变量读取、更新与记录
 
+## 回复归档与输入框操作
+
+MVU 的 [handleVariablesInMessage](https://github.com/MagicalAstrogy/MagVarUpdate/blob/d8c59bf2d5981d4a0f0d5185b5b5f4cf10bcc4d6/src/function/update_variables.ts#L1672-L1772) 可能先写回状态栏占位符，再保存聊天与消息变量。模型仍在输出时只接受纯变量补丁。成功归档后，受管脚本处理 `MESSAGE_RECEIVED` 时，桥为当前回复的正文补丁附加读取基线。终结阶段只允许持有本轮文档的脚本修改这条已完成的助手回复，核对聊天、操作、消息与活跃版本 UUID、正文基线和字段集合。切页、批量正文编辑和旧页写入仍被拒绝。`refresh: 'none'` 保存后同步快照，后续 `affected` 刷新再派发消息更新。
+
+输入框上方的[扩展按钮栏](RENDERING_AND_SCRIPTS.md#角色脚本按钮与浮窗)汇总当前聊天各来源的可见操作。受管脚本发布 `Mvu` 并导出 `getMvuData`、`replaceMvuData` 后，桥根据该脚本的[实际按钮监听](https://github.com/MagicalAstrogy/MagVarUpdate/blob/d8c59bf2d5981d4a0f0d5185b5b5f4cf10bcc4d6/src/button.ts#L608-L646)，另显示按钮表中的“重新处理变量”和“重新读取初始变量”。这两项常由库以隐藏状态补入。同一脚本内按名称去重，保留作者原始可见性数据和执行回执。文档销毁时只撤销自身的按钮报告，停放文档恢复订阅后重新发布仍由其受管脚本持有的共享全局。
+
+人工验收覆盖带开场白和初始世界书的角色卡、首次外部资源授权与拒绝、回复有无占位符、普通与流式回复、重生成和切页、两项手动操作、切换聊天后回到缓存页面，以及关闭脚本和普通卡的按钮状态。
+
 ## 并行会话变量与上下文（2026-11-12 当前）
 
 临时生成变量由 `AppState.pendingHelperGenerationVariables` 按聊天 UUID 字符串保存，每条继续携带 operation/conversation/message/variant 四项身份。`pendingGenerationVariables(conversationID:)`、`setPendingGenerationVariables`、`clearPendingGenerationVariables(conversationID:operationID:)` 统一读取、更新与条件清理；结束 A 的旧操作不能清除 B 或 A 的另一操作。旧 `helperGenerationVariables` 单条字段仅在新字段缺失时解码迁入，新存档只编码按聊天的字典；明确空的新字典不复活旧条目。
@@ -44,8 +52,6 @@ Helper 原生桥按 `context.conversationID` 查询活动操作与草稿，会�
 
 `ScriptErrorSummary` 从 WebKit 错误提取 `WKJavaScriptExceptionMessage`，仅保留首行最多 280 字符并遮挡常见 Bearer/sk 密钥及 HTTP(S) 地址；按钮、窗口、生成和 owner 共用该摘要。完整初始化失败不成为以后发送的永久状态错误。
 
-更新日期：2026-11-10。本页描述 App 的通用宿主适配，不按具体导入资源、按钮标题或变量业务字段选择分支。
-
 ## 通用依赖与提示读取（2026-10-27）
 
 宿主在作者脚本前提供正版 Zod 4.4.3、yaml 2.9.1 与既有完整 Lodash，脚本真实身份/顺序目录支持通用单例选择；schema 注册和 MVU 更新仍由实际导入引擎处理，不伪造已加载的共享全局。当前角色与世界书只读数据来自原生快照。角色/预设导入变量与提示快照共用 `HelperImportedVariables`，保留旧二元组形状和本地显式空表优先。
@@ -75,7 +81,7 @@ MVU 本体仍由用户导入脚本或其外部依赖提供，外部资源遵循�
 
 Helper 的公开 replaceVariables 仍保持 void 契约，同步立即读取的是工作值。内部 commit、跨文档 Mvu.replaceMvuData/replaceCurrentMvuData 和异步 updater 使用真实保存回执。队列调度可在失败后继续，但 flush、事件、RPC 和按钮不能把已捕获错误当成功。
 
-变量请求带 variable_baseline；原生递归比较基线、当前值与目标值，保留不冲突修改，冲突明确拒绝。消息 data/swipes_data 同样有基线，并固定消息及各回复 UUID。setChatMessages 同楼层多个补丁按上游先合并、再使用普通数据字段的优先级，避免逐行执行改变语义。生成中仅允许已适配的纯变量补丁，正文、角色、排序及版本结构更改仍拒绝。
+变量请求带 variable_baseline；原生递归比较基线、当前值与目标值，保留不冲突修改，冲突明确拒绝。消息 data/swipes_data 同样有基线，并固定消息及各回复 UUID。setChatMessages 同楼层多个补丁按上游先合并、再使用普通数据字段的优先级，避免逐行执行改变语义。归档前只允许纯变量补丁，归档后的正文写入见[回复归档与输入框操作](#回复归档与输入框操作)。
 
 每次保存失败回滚该次涉及的作用域/会话及临时变量记录，并返回错误。原生编辑、删消息、切换回复/开场白同样先提交存档，再通知脚本；保存失败保留原记录，不派发成功事件。完整作者按钮可能包含多次独立写入、网络或其他副作用，不能据一次失败假定全部副作用已撤销；结果会说明是否已有变量变化。
 

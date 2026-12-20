@@ -3546,156 +3546,6 @@
         }
       }
     },
-    "取消全选" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deselect All"
-          }
-        }
-      }
-    },
-    "备份包含聊天、资源、设置、草稿和回收站，不含本机 API 密钥。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Backups include chats, resources, settings, drafts, and the Recycle Bin. Local API keys are excluded."
-          }
-        }
-      }
-    },
-    "密钥已隐藏" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Key hidden"
-          }
-        }
-      }
-    },
-    "导入全部应用数据" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import All App Data"
-          }
-        }
-      }
-    },
-    "导入备份失败：%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Backup import failed: %@"
-          }
-        }
-      }
-    },
-    "导入并替换全部数据？" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import and Replace All Data?"
-          }
-        }
-      }
-    },
-    "导出全部应用数据" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export All App Data"
-          }
-        }
-      }
-    },
-    "导出失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Failed"
-          }
-        }
-      }
-    },
-    "导出日志" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Logs"
-          }
-        }
-      }
-    },
-    "导出日志（%lld）" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Logs (%lld)"
-          }
-        }
-      }
-    },
-    "将用“%@”替换当前资料和回收站，清除本机 API 密钥并重置授权。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” will replace your current data and Recycle Bin contents, clear local API keys, and reset permissions."
-          }
-        }
-      }
-    },
-    "应用数据已导入" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App data imported."
-          }
-        }
-      }
-    },
-    "应用数据已导入，旧资料清理失败：%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App data imported. Failed to remove the previous data: %@"
-          }
-        }
-      }
-    },
-    "无法恢复应用数据" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unable to Restore App Data"
-          }
-        }
-      }
-    },
-    "替换全部数据" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replace All Data"
-          }
-        }
-      }
-    },
     "最大回复长度" : {
       "localizations" : {
         "en" : {
@@ -5039,6 +4889,16 @@
         }
       }
     },
+    "取消全选" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect All"
+          }
+        }
+      }
+    },
     "取消收藏" : {
       "localizations" : {
         "en" : {
@@ -5778,6 +5638,16 @@
         }
       }
     },
+    "备份包含聊天、资源、设置、草稿和回收站，不含本机 API 密钥。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backups include chats, resources, settings, drafts, and the Recycle Bin. Local API keys are excluded."
+          }
+        }
+      }
+    },
     "备选" : {
       "localizations" : {
         "en" : {
@@ -6192,6 +6062,16 @@
         }
       }
     },
+    "密钥已隐藏" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key hidden"
+          }
+        }
+      }
+    },
     "密钥请求头名称" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6319,6 +6199,36 @@
         }
       }
     },
+    "导入全部应用数据" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import All App Data"
+          }
+        }
+      }
+    },
+    "导入备份失败：%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup import failed: %@"
+          }
+        }
+      }
+    },
+    "导入并替换全部数据？" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import and Replace All Data?"
+          }
+        }
+      }
+    },
     "导入插件" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -6411,6 +6321,16 @@
         }
       }
     },
+    "导出全部应用数据" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export All App Data"
+          }
+        }
+      }
+    },
     "导出原始 JSON" : {
       "localizations" : {
         "en" : {
@@ -6421,12 +6341,42 @@
         }
       }
     },
+    "导出失败" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export Failed"
+          }
+        }
+      }
+    },
     "导出已导入的设置" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Export Imported Settings"
+          }
+        }
+      }
+    },
+    "导出日志" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export Logs"
+          }
+        }
+      }
+    },
+    "导出日志（%lld）" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export Logs (%lld)"
           }
         }
       }
@@ -6480,6 +6430,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move Plugin to Recycle Bin?"
+          }
+        }
+      }
+    },
+    "将用“%@”替换当前资料和回收站，清除本机 API 密钥并重置授权。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” will replace your current data and Recycle Bin contents, clear local API keys, and reset permissions."
           }
         }
       }
@@ -7287,6 +7247,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "App Information"
+          }
+        }
+      }
+    },
+    "应用数据已导入" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App data imported."
+          }
+        }
+      }
+    },
+    "应用数据已导入，旧资料清理失败：%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App data imported. Failed to remove the previous data: %@"
           }
         }
       }
@@ -9717,6 +9697,16 @@
         }
       }
     },
+    "无法恢复应用数据" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to Restore App Data"
+          }
+        }
+      }
+    },
     "无法打开内容" : {
       "localizations" : {
         "en" : {
@@ -10078,6 +10068,9 @@
         }
       }
     },
+    "更多" : {
+
+    },
     "更换人设卡" : {
       "localizations" : {
         "en" : {
@@ -10127,6 +10120,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Replace With"
+          }
+        }
+      }
+    },
+    "替换全部数据" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace All Data"
           }
         }
       }
@@ -15281,6 +15284,7 @@
       }
     },
     "角色脚本操作" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

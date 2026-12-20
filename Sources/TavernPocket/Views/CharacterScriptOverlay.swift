@@ -186,7 +186,6 @@ struct CharacterScriptOverlay: View {
     @Environment(AppStore.self) private var store
     @Environment(\.chatPresentationActive) private var presentationActive
     let conversationID: UUID
-    let characterID: UUID?
     var windowSession: ScriptWindowSession? = nil
     @State private var isVisible = false
     @State private var ownedWindowSession = ScriptWindowSession()
@@ -200,6 +199,13 @@ struct CharacterScriptOverlay: View {
         let demand = execution.runtimeDemand
         let scripts = ScriptWindowSession.availableScripts(store: store, context: .init(conversationID: conversationID))
         Color.clear
+        .background {
+            if presentationActive,
+               HelperExternalResourceConsent.shared.shouldRequestInitialAccess(store: store),
+               scripts.contains(where: { MessageHTMLContent.hasExternalResourceReferences($0.content) }) {
+                ChatScriptConsentAnchor(store: store, conversationID: conversationID)
+            }
+        }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .onAppear { isVisible = true; synchronize(requestedScriptID: demand?.scriptID) }
@@ -227,6 +233,35 @@ struct CharacterScriptOverlay: View {
         }
         store.conversationScriptRuntime.setVisible(true, store: store, conversationID: conversationID,
                                                   requestedScriptID: requestedScriptID)
+    }
+}
+
+private struct ChatScriptConsentAnchor: UIViewRepresentable {
+    let store: AppStore
+    let conversationID: UUID
+
+    func makeCoordinator() -> String { UUID().uuidString }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.isUserInteractionEnabled = false
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) {
+        let revision = store.recoveryRevision
+        HelperExternalResourceConsent.shared.requestInitialAccess(
+            documentID: context.coordinator, store: store, from: view, allowsTransparentView: true,
+            isCurrent: { [weak store, conversationID] in
+                guard let store else { return false }
+                return !store.isRecovering && store.recoveryRevision == revision
+                    && store.state.selectedConversationID == conversationID
+                    && store.runtimeConfiguration.enabled && store.runtimeConfiguration.runScripts
+            }, reload: {})
+    }
+
+    static func dismantleUIView(_ view: UIView, coordinator: String) {
+        HelperExternalResourceConsent.shared.cancel(documentID: coordinator)
     }
 }
 

@@ -294,9 +294,8 @@ nonisolated struct ImportedCharacter: Identifiable, Codable, Equatable, Sendable
     }
 
     var scriptTrees: [JSONValue] {
-        return data.value(at: ["extensions", "tavern_helper", "scripts"])?.arrayValue
-            ?? data.value(at: ["extensions", "TavernHelper_scripts"])?.arrayValue
-            ?? []
+        let table = HelperExtensionTable(extensions: data["extensions"])
+        return table.extensions?.value(at: table.characterScriptsPath)?.arrayValue ?? []
     }
 }
 

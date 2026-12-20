@@ -292,7 +292,7 @@ nonisolated private enum ConversationVariableError: LocalizedError, Sendable {
         case let .character(_, characterID):
             let character = try character(characterID, chat: chat, store: store)
             return try store.state.helperVariables["character:\(characterID.uuidString)"]
-                ?? defaultObject(character.data.value(at: ["extensions", "tavern_helper", "variables"]))
+                ?? defaultObject(HelperExtensionTable(extensions: character.data["extensions"]).variables(legacyCharacter: true))
         case let .message(_, messageID, variantID):
             return try message(messageID, variantID: variantID, chat: chat).helperData ?? [:]
         case let .script(_, characterID, scriptID):

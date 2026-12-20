@@ -234,7 +234,8 @@ extension AppStore {
             guard let card = state.characters.first(where: { entry.id.hasPrefix("character:\($0.id.uuidString):") }) else { throw ContentEditingError.unavailable }
             source = .character(card.id)
             let base = card.raw["data"] != nil ? ["data"] : []
-            candidates = [base + ["extensions", "tavern_helper", "scripts"], base + ["extensions", "TavernHelper_scripts"]]
+            let table = HelperExtensionTable(extensions: card.data["extensions"])
+            candidates = [base + ["extensions"] + table.characterScriptsPath]
         case .preset:
             guard let preset = state.presets.first(where: { entry.id.hasPrefix("preset:\($0.id.uuidString):") }) else { throw ContentEditingError.unavailable }
             source = .preset(preset.id); candidates = [["extensions", "tavern_helper", "scripts"]]

@@ -13,6 +13,10 @@
 | [personas.js](https://github.com/SillyTavern/SillyTavern/blob/06bde939fb1e9c4c8d8641d810f0a916b5bce127/public/scripts/personas.js) | settings 的 `power_user.personas` 为头像标识到名字的映射；`persona_descriptions` 存描述等数据。官方 backup 包含 personas、persona_descriptions、default_persona；`/persona-get` 返回单个人设卡对象。backup 不携带头像文件。 | `PlayerPersona.imported(from:)`、`SillyTavernSettings.playerPersonas` |
 | [character-card-parser.js](https://github.com/SillyTavern/SillyTavern/blob/06bde939fb1e9c4c8d8641d810f0a916b5bce127/src/character-card-parser.js) | PNG tEXt 中存 Base64 UTF-8 JSON，关键字不区分大小写；ccv3 优先 chara，同关键字取首次出现。 | `PNGCardMetadataExtractor`、导入后保留原 PNG 作为 avatarData |
 
+## 角色卡脚本与变量
+
+`HelperExtensionTable` 按原始路径读取角色卡 `extensions.tavern_helper` 的对象或键值对数组。重复键取最后一个有效二元组，显式空脚本数组优先于 `TavernHelper_scripts`。脚本目录、来源编辑和新增内容判断共用路径解析，变量面板与 Helper 共用初值来源。旧卡不需要重新导入，编辑单个脚本时保留容器形状及未知字段。
+
 ## 预设与世界书开关
 
 - 仅含 `main_prompt`、`system_prompt`、`nsfw_prompt`、`jailbreak_prompt` 或 `post_history_instructions` 字符串的旧预设可直接导入。角色卡、世界书及人设卡仍按各自结构优先识别。

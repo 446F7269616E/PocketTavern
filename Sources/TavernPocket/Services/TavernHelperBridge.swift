@@ -399,7 +399,6 @@ enum HelperBridgeError: LocalizedError {
             var targets: [MessageTarget] = []
             var changedIndices: [Int] = []
             var swipedIndices: [Int] = []
-            var changesOnlyVariables = true
             for edit in edits {
                 var target = edit.target
                 let index = target.index
@@ -415,19 +414,19 @@ enum HelperBridgeError: LocalizedError {
                         current: .array(target.message.helperVariantValues.map { .object($0.helperData ?? [:]) }))
                 }
                 let original = target.message
+                if let baseline = fields["received_message_baseline"], baseline.stringValue != original.content {
+                    throw HelperBridgeError.unavailable(String(localized: "消息或回复版本已变化，不能保存旧脚本中的变量。"))
+                }
                 let previous = target.message.variantIndex
                 try target.message.applyHelperPatch(.object(fields))
-                changesOnlyVariables = changesOnlyVariables
-                    && changesOnlyMessageVariables(from: original, to: target.message)
+                if store.isGenerating(conversationID: chat.id),
+                   !changesOnlyMessageVariables(from: original, to: target.message),
+                   !(edits.count == 1 && allowsReceivedReplyEdit(edit, chat: chat, store: store)) {
+                    throw HelperBridgeError.unavailable(String(localized: "生成过程中只能更新变量，不能改写聊天正文或回复版本。"))
+                }
                 targets.append(target)
                 changedIndices.append(index)
                 if previous != target.message.variantIndex { swipedIndices.append(index) }
-            }
-            // MVU may finish initializing its swipe variables while a request
-            // is already running. These tables do not alter captured prompts;
-            // message content, swipe structure and navigation remain protected.
-            guard !store.isGenerating(conversationID: chat.id) || changesOnlyVariables else {
-                throw HelperBridgeError.unavailable(String(localized: "生成过程中只能更新变量，不能改写聊天正文或回复版本。"))
             }
             let changes = try applyingMessageTargets(targets, to: chat, store: store)
             var updated = changes.chat
@@ -446,12 +445,15 @@ enum HelperBridgeError: LocalizedError {
             if !removed.isEmpty { store.dispatchPluginEvent("MESSAGE_DELETED", conversationID: chat.id, messageIndices: removed) }
             let remainingChanges = changedIndices.filter { updated.messages.indices.contains($0) }
             let remainingSwipes = swipedIndices.filter { updated.messages.indices.contains($0) }
-            store.dispatchPluginEvent("MESSAGE_UPDATED", conversationID: chat.id, messageIndices: remainingChanges)
+            let refresh = arguments.dropFirst().first?["refresh"]?.stringValue
+            if refresh != "none" {
+                store.dispatchPluginEvent("MESSAGE_UPDATED", conversationID: chat.id, messageIndices: remainingChanges)
+            }
             if !remainingSwipes.isEmpty { store.dispatchPluginEvent("MESSAGE_SWIPED", conversationID: chat.id, messageIndices: remainingSwipes) }
             if swipedIndices.contains(0), updated.selectedGreetingID != nil {
                 store.dispatchPluginEvent("CHARACTER_FIRST_MESSAGE_SELECTED", conversationID: chat.id, messageIndices: [0])
             }
-            if arguments.count > 1, arguments[1]["refresh"]?.stringValue == "all" { store.dispatchPluginEvent("CHAT_CHANGED", conversationID: chat.id, messageIndices: []) }
+            if refresh == "all" { store.dispatchPluginEvent("CHAT_CHANGED", conversationID: chat.id, messageIndices: []) }
             return snapshot()
         case "rotateChatMessages":
             guard arguments.count >= 3, !store.isGenerating(conversationID: chat.id) else { throw HelperBridgeError.unavailable(String(localized: "当前不能调整消息顺序。")) }
@@ -653,7 +655,9 @@ enum HelperBridgeError: LocalizedError {
                   buttons.allSatisfy({ $0["name"]?.stringValue != nil && $0["visible"]?.boolValue != nil }) else {
                 throw HelperBridgeError.unavailable(String(localized: "脚本按钮需要 name 和 visible。"))
             }
-            HelperScriptControls.shared(store: store).replaceButtons(buttons, scriptID: id, conversationID: chat.id)
+            let actions = arguments.dropFirst().first?.arrayValue?.compactMap(\.stringValue) ?? []
+            HelperScriptControls.shared(store: store).replaceButtons(buttons, scriptID: id, conversationID: chat.id,
+                                                                     documentID: runtimeDocumentID, composerActions: actions)
             return .null
         case "floatingWindows":
             let scripts = conversationScripts(store: store, chat: chat).filter(\.isRunnable)
@@ -694,6 +698,22 @@ enum HelperBridgeError: LocalizedError {
         var after = changed.helperValue(index: 0, name: "").objectValue ?? [:]
         for key in ["data", "swipes_data"] { before[key] = nil; after[key] = nil }
         return before == after
+    }
+
+    private func allowsReceivedReplyEdit(_ edit: MessageEdits, chat: Conversation, store: AppStore) -> Bool {
+        let message = edit.target.message
+        guard let operation = store.finishingGenerations[chat.id], edit.target.operation == nil,
+              let runtimeDocumentID, let scriptID = context.scriptID, context.messageID == nil,
+              message.role == .assistant, message.generationState == .completed,
+              message.id == (operation.replacingMessageID ?? operation.id), message.activeVariantID == operation.id,
+              edit.fields["message_uuid"]?.stringValue == message.id.uuidString,
+              edit.fields["message_variant_uuid"]?.stringValue == operation.id.uuidString,
+              edit.fields["received_message_baseline"] != nil,
+              edit.fields["message"]?.stringValue != nil,
+              edit.fields.keys.allSatisfy({ ["message_id", "message_uuid", "message_variant_uuid",
+                                             "received_message_baseline", "message"].contains($0) }) else { return false }
+        return store.conversationScriptRuntime.ownsScript(scriptID, documentID: runtimeDocumentID,
+                                                         conversationID: chat.id, operationID: operation.id)
     }
 
     private func messageTarget(_ option: JSONValue, chat: Conversation, store: AppStore) throws -> MessageTarget {
@@ -971,7 +991,8 @@ enum HelperBridgeError: LocalizedError {
                   buttons.allSatisfy({ $0["name"]?.stringValue != nil && $0["visible"]?.boolValue != nil }) else {
                 throw HelperBridgeError.unavailable(String(localized: "当前预设脚本按钮需要 name 和 visible。"))
             }
-            HelperScriptControls.shared(store: store).replaceButtons(buttons, scriptID: id, conversationID: context.conversationID)
+            HelperScriptControls.shared(store: store).replaceButtons(buttons, scriptID: id, conversationID: context.conversationID,
+                                                                     documentID: runtimeDocumentID)
             return .null
         case "floatingWindows": return try reportFloatingWindows(first, store: store, scripts: scripts)
         case "eventEmit", "emitEvent":
@@ -1754,7 +1775,12 @@ nonisolated private final class HelperSnapshotInvalidation: @unchecked Sendable 
 @MainActor @Observable final class HelperScriptControls {
     private static var stores: [ObjectIdentifier: HelperScriptControls] = [:]
     private weak var store: AppStore?
-    private var overrides: [UUID: [String: [JSONValue]]] = [:]
+    private struct ButtonReport: Equatable {
+        let documentID: String?
+        let buttons: [JSONValue]
+        let composerActions: Set<String>
+    }
+    private var overrides: [UUID: [String: ButtonReport]] = [:]
     private struct FloatingScriptReport: Equatable {
         var current: Set<String>
         var discovered: Set<String>
@@ -1772,9 +1798,30 @@ nonisolated private final class HelperSnapshotInvalidation: @unchecked Sendable 
     }
     private init(store: AppStore) { self.store = store }
     func buttons(for script: TavernScript, conversationID: UUID) -> [JSONValue] {
-        overrides[conversationID]?[script.id] ?? script.raw["button"]?["buttons"]?.arrayValue ?? []
+        overrides[conversationID]?[script.id]?.buttons ?? script.raw["button"]?["buttons"]?.arrayValue ?? []
     }
-    func replaceButtons(_ buttons: [JSONValue], scriptID: String, conversationID: UUID) { overrides[conversationID, default: [:]][scriptID] = buttons }
+    func composerButtonNames(for script: TavernScript, conversationID: UUID) -> [String] {
+        let report = overrides[conversationID]?[script.id]
+        guard report != nil || script.raw["button"]?["enabled"]?.boolValue != false else { return [] }
+        var seen: Set<String> = []
+        return buttons(for: script, conversationID: conversationID).compactMap { button in
+            guard let name = button["name"]?.stringValue, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  button["visible"]?.boolValue == true || report?.composerActions.contains(name) == true,
+                  seen.insert(name).inserted else { return nil }
+            return name
+        }
+    }
+    func replaceButtons(_ buttons: [JSONValue], scriptID: String, conversationID: UUID,
+                        documentID: String? = nil, composerActions: [String] = []) {
+        let report = ButtonReport(documentID: documentID, buttons: buttons, composerActions: Set(composerActions))
+        guard overrides[conversationID]?[scriptID] != report else { return }
+        overrides[conversationID, default: [:]][scriptID] = report
+    }
+    func removeButtons(conversationID: UUID, documentID: String) {
+        guard let reports = overrides[conversationID], reports.values.contains(where: { $0.documentID == documentID }) else { return }
+        let retained = reports.filter { $0.value.documentID != documentID }
+        overrides[conversationID] = retained.isEmpty ? nil : retained
+    }
     func hasButtonOverride(scriptID: String, conversationID: UUID) -> Bool { overrides[conversationID]?[scriptID] != nil }
     func reportFloatingScripts(_ scriptIDs: Set<String>, runtimeID: UUID, allowedScriptIDs: Set<String>, reporterID: String,
                                windowScriptIDs: Set<String> = []) {

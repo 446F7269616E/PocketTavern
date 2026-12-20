@@ -235,7 +235,11 @@ App 保留自有 Helper 版本身份。外部库可能显示最低版本提示�
 
 2026-10-19：浮窗命中区绑定原生布局代次，旧视口回包不再按新 bounds 拉伸。JS 将 iframe 的边框/缩放/偏移换算到主文档，原生按 visual viewport 的平移与比例还原；滚动面板的空白区域也接收滚动，原生输入和已呈现 sheet 不被全窗口长按手势夺取。取消每层输入几何更新时重复派发子 iframe resize，保留事件驱动的局部重测。
 
-`Views/CharacterScriptOverlay.swift` 提供 CharacterScriptActionBar 与 CharacterScriptOverlay，前者将当前卡来源的静态/动态按钮直接呈现在输入框上方的原生横向按钮条；后者代替旧 1x1 隐藏宿主。全局/预设/插件脚本可继续随当前运行环境执行，但不混入当前卡按钮或脚本管理列表。
+`AppStore.composerScriptActions` 从本次聊天的可运行脚本目录读取静态和动态按钮。角色卡操作排在前面，来自全局设置、当前预设和已启用插件的 Helper 脚本保留来源顺序。每个操作按来源限定的脚本 ID 和按钮名定位，不同脚本的同名操作各自派发。脚本管理列表和悬浮窗快捷工具仍按各自的来源规则筛选。
+
+`ChatScriptActionBar` 位于输入框上方。前两个操作直接并排显示，只有一个时占满宽度。第三项起放入右侧「更多」系统弹出菜单，保留脚本来源和操作顺序。打开菜单时输入栏高度不变。常显操作和「更多」与顶部正则、脚本、世界书共用 `chatCapsuleControls()`，由系统提供浅色与暗色外观的胶囊背景。MVU 的两个常用操作见[回复归档与输入框操作](MVU_VARIABLES.md#回复归档与输入框操作)。
+
+聊天脚本读取的 `SillyTavern.getContext().chatId` 与 `getCurrentChatId()` 使用相同的聊天 UUID，单人会话的 `groupId` 为 `null`。输入框布局可能早于 WebKit 创建 `document.body`，此时只保存最新脚本目录。正文节点就绪后依次挂载 iframe，挂载成功才登记，断开的 frame 在下一次同步重建。
 
 单个透明 WKWebView 为每个脚本提供全尺寸 iframe；脚本在自身 body 或 parent.document.body 创建的真实 DOM 可显示状态栏和交互控件。`Resources/TavernScriptOverlay.js` 分离可见区域和交互区域，以变化观察、24ms 合批及有界矩形列表上报；原生 ScriptOverlayWebView 只在交互区域命中，空白与只读状态文字不挡聊天手势。iframe 按绘制区域裁剪，避免透明全屏 iframe 互相遮挡。视口/键盘变化触发布局更新，停用、切换会话、删除与页面释放会清除观察者、候选、按钮与命中区域。
 
@@ -330,7 +334,7 @@ App 保留自有 Helper 版本身份。外部库可能显示最低版本提示�
 - 共享快照携带 `runtimeSnapshotID/runtimeRevision`；同一快照生命周期拒绝旧代次回包。所有同源 iframe 先同步快照，再按顺序等待原生消息/生成事件的异步监听器，避免 MVU 相邻事件同时读改写。
 - 变量 pending 键固定消息 UUID+回复版本 UUID，预设变量固定 preset UUID；所有受管 iframe 共用写队列。消息读取和 `getContext().chat` 同时投影待保存数据，插删消息或切换回复后不把缓存套到其他楼层。
 - 快照读取先用本机保存值，再恢复导入预设的 `extensions.tavern_helper.variables`、全局设置变量，以及旧版角色卡 `TavernHelper_characterScriptVariables` 的 entries 表形态。空的本机变量表是有效覆盖，不回退到导入初值。
-- 消息变量与 Helper 消息 API 使用同一开场白/活跃回复投影；写入后同步版本数据。MVU 首次开场白初始化使用的 `setChatMessages(...swipes_data...)` 在生成期间允许纯变量补丁，正文、版本数量和活跃版本仍不可改。
+- 消息变量与 Helper 消息 API 使用同一开场白/活跃回复投影，写入后同步版本数据。生成期间允许开场白初始化的 `setChatMessages(...swipes_data...)` 纯变量补丁。成功归档后的单条正文更新受[接收事件与回复身份](MVU_VARIABLES.md#回复归档与输入框操作)约束。
 - `chatMetadata/chat_metadata` 使用实际的 `{variables:聊天变量}` 包装；`saveMetadata/saveMetadataDebounced` 经同一变量队列和基线保存，不把克隆对象的本地改动误当已落盘。`/script.js` 与 `/scripts/extensions.js` 分别提供匹配的公开导出；其他 metadata 字段明确未适配。
 - Helper 消息设置、创建、删除、移动共享有序写队列，异步目标捕获消息 UUID；原生消息及 Slash 删除/切页写盘失败回滚，成功后才分发事件。浮窗完成/切源时也刷新 metadata 延迟写入，实际绑定消息/版本和 MVU 变量的数据范围保持不变。
 - 直接变量、host chat 变量及预设变量的保存完成后才回复成功；磁盘失败回滚所涉及的聊天/作用域并返回错误。跨 WebView 的 MVU `isDuringExtraAnalysis` 不再把普通全局变量猜成库内部状态；实际库同页保留真实方法，无法同步读取的远程状态明确报未适配。

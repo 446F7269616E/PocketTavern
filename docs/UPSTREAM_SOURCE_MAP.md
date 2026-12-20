@@ -21,4 +21,8 @@
 
 ## 兼容实现来源
 
+浏览器聊天上下文的 `chatId` 和 `groupId` 对照 [ST st-context.js](https://github.com/SillyTavern/SillyTavern/blob/06bde939fb1e9c4c8d8641d810f0a916b5bce127/public/scripts/st-context.js#L123-L128)。脚本 iframe 挂载、工具栏分隔、扩展按钮样式和弹出菜单属于本地宿主行为，上游接口范围不变。
+
+角色卡 Helper 配置的对象和键值对数组读取参照 JS-Slash-Runner [character.ts](https://github.com/N0VI028/JS-Slash-Runner/blob/e9deb3fb1731556a4cf4a8807396e69c9b30437a/src/store/settings/character.ts#L16-L37)，消息保存与刷新分离参照 [chat_message.ts](https://github.com/N0VI028/JS-Slash-Runner/blob/e9deb3fb1731556a4cf4a8807396e69c9b30437a/src/function/chat_message.ts#L172-L195)。MVU [按钮注册](https://github.com/MagicalAstrogy/MagVarUpdate/blob/d8c59bf2d5981d4a0f0d5185b5b5f4cf10bcc4d6/src/button.ts#L608-L646)、[全局发布](https://github.com/MagicalAstrogy/MagVarUpdate/blob/d8c59bf2d5981d4a0f0d5185b5b5f4cf10bcc4d6/src/function/global/index.ts#L219-L237)和[回复更新顺序](https://github.com/MagicalAstrogy/MagVarUpdate/blob/d8c59bf2d5981d4a0f0d5185b5b5f4cf10bcc4d6/src/function/update_variables.ts#L1672-L1772)用于核对[聊天桥接契约](MVU_VARIABLES.md#回复归档与输入框操作)。SillyTavern 事件基线与随包依赖保持不变。
+
 各组的替换范围、契约与历史来源见[宿主与正则](compatibility/HOST_REGEX_REWRITE.md)、[预设与变量](compatibility/PRESET_VARIABLE_REWRITE.md)、[消息与桥接](compatibility/HELPER_BRIDGE_REWRITE.md)、[提示与格式](compatibility/PROMPT_FORMAT_REWRITE.md)。

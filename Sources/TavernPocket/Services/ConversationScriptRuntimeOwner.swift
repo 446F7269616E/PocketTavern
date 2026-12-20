@@ -99,6 +99,14 @@ import UIKit
         try await task.value
     }
 
+    func ownsScript(_ scriptID: String, documentID: String, conversationID: UUID, operationID: UUID) -> Bool {
+        guard let session = sessions[conversationID], session.generationIDs.contains(operationID) else { return false }
+        return session.documents.contains { document in
+            document.coordinator.documentID == documentID
+                && document.coordinator.scripts.contains { $0.id == scriptID }
+        }
+    }
+
     func enqueueEventDelivery(store: AppStore, conversationID: UUID) {
         guard let session = sessions[conversationID] else { return }
         let task = scheduleEventDelivery(session, conversationID: conversationID)

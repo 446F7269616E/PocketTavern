@@ -30,7 +30,7 @@
 | `replaceVariables`、`insertOrAssignVariables`、`insertVariables`、`deleteVariable`、`updateVariablesWith` | 整表替换、合并、保留已存在值、删除 lodash 路径、同步/异步 updater；进入共享有序写队列 | `replaceVariables` 等调用本身不返回持久化回执 Promise；立即读到工作值不等于已经写盘，退出流程会等待写队列 |
 | `registerVariableSchema` | 在当前文档按 scope 登记 schema | 仅登记，不宣称自动执行任意 schema 校验、迁移或真实 MVU 解析 |
 | `getChatMessages` | 范围/单索引读取，支持负索引、`{{lastMessageId}}`、role/hide_state 筛选及 `include_swipes` 投影 | 独立预设无聊天数据；`include_swipes=true` 投影移除当前页 `message/data/extra`，保留 swipes 系列 |
-| `setChatMessages`、`setChatMessage` | 修改既有消息、隐藏/名称/变量/extra、选页和替换 swipe 数组；旧单条接口归入同一写通道 | 捕获 UUID 和回复版本；生成期间仅允许既有实现认可的纯变量补丁，不能改正文/版本结构 |
+| `setChatMessages`、`setChatMessage` | 修改既有消息、隐藏/名称/变量/extra、选页和替换 swipe 数组。旧单条接口归入同一写通道 | 模型输出期间只允许纯变量补丁。成功归档后，受管脚本可在接收事件中按 UUID、版本和正文基线更新本轮回复正文。`refresh: 'none'` 不派发 `MESSAGE_UPDATED`。详见[归档契约](MVU_VARIABLES.md#回复归档与输入框操作) |
 | `createChatMessages`、`deleteChatMessages`、`rotateChatMessages` | 插入、按序号删除、按 begin/middle/end 旋转现有区间，最终绑定真实消息身份 | 生成期间拒绝结构变更；插入点、范围及过期身份校验，不提供跨聊天写入 |
 | `getLastMessageId`、`getCurrentMessageId` | 返回快照末尾索引、调用文档当前消息索引 | 当前消息接口需要消息运行上下文 |
 
@@ -140,7 +140,7 @@ MVU 不是 App 内置解析器。已有真实库发布 `Mvu` 后，跨文档代�
 | 入口 | 明确提供的成员 | 真实行为 |
 | --- | --- | --- |
 | `SillyTavern` | `getCurrentChatId`、`chat`、`name1`、`name2`、`extensionSettings`、`chatMetadata`、`saveChat`、`saveSettings`、`saveSettingsDebounced`、`saveMetadata`、`saveMetadataDebounced`、`getContext`；Popup 五成员见下 | 本地工作副本和已实现保存队列，非完整 ST 宿主 |
-| `getContext()` 数据 | `chat`、`extensionSettings`、`name1`、`name2`、`chatMetadata`、`powerUserSettings`、`chatCompletionSettings`、`characterId`、`characters` | characterId 为当前目录索引，characters 为轻量目录；未暴露连接密钥/任意设置 |
+| `getContext()` 数据 | `chatId`、`groupId`、`chat`、`extensionSettings`、`name1`、`name2`、`chatMetadata`、`powerUserSettings`、`chatCompletionSettings`、`characterId`、`characters` | chatId 为当前聊天 UUID，独立预设无聊天 ID。groupId 为 null。characterId 为当前目录索引，characters 为轻量目录 |
 | `getContext()` 保存 | `saveChat`、`saveMetadata`、`saveMetadataDebounced`、`saveSettings`、`saveSettingsDebounced` | saveChat 保存现有消息允许字段，结构增删用 Helper；metadata 只保存 variables，设置只提交已适配变化项和基线 |
 | `getContext()` 行为 | `getCurrentChatId`、`generate`、`stopGeneration`、`executeSlashCommands`、`executeSlashCommandsWithOptions`、`substituteParams` | generate 只接受 normal、空 options、dryRun=false；基于当前历史，不复制用户输入；Slash options 名称不代表已实现任意上游选项 |
 | `getContext()` 事件 | `eventSource.on/once/off/removeListener/emit`、`eventTypes` | 与当前浏览器 Helper 事件中继共用 |
@@ -235,7 +235,7 @@ onClosing 的 falsy 返回按当前契约否决关闭。Popup DOM 与脚本所�
 | `saveHostExtensionSettings`、`setLorebookSettings`、`setTheme` | 扩展、世界书配置和主题补丁 |
 | `getWorldbook`、`getLorebookEntries`、`getCharacter`、`loadWorldInfo` | 按需只读；后者返回原格式世界书而非 Helper 条目数组 |
 | `generate`、`generateRaw`、`triggerSlash`、`substitudeMacros` | 已实现生成/命令/原生宏路径 |
-| `scriptButtons`、`floatingWindows` | 当前脚本按钮覆盖与窗口发现 |
+| `scriptButtons`、`floatingWindows` | 当前脚本按钮覆盖与窗口发现。聊天输入框汇总角色、全局、当前预设和插件来源的 Helper 脚本按钮，前两项常显，其余操作通过系统弹出菜单调用。工具栏分隔和按钮背景沿用原有执行接口。内部按钮报告可携带当前 MVU 发布者实际注册的两项操作，公开 Helper 签名不变 |
 | `eventDispatch`、`eventEmit`、`globalPublish`、`globalLookup`、`globalInvoke`、`globalUnpublish`、`log` | 会话事件、全局发布/RPC/撤销、日志；预设白名单另接受 `emitEvent` |
 | `getPresetNames`、`getLoadedPresetName`、`getScriptTrees`、`getTavernRegexes` | 独立预设的原生白名单读取分支；浏览器公开入口通常直接读快照 |
 
@@ -275,7 +275,7 @@ onClosing 的 falsy 返回按当前契约否决关闭。Popup DOM 与脚本所�
 
 | 输入 | 可接受形态/识别依据 | 限制/范围 | 本地依据 |
 | --- | --- | --- | --- |
-| 角色卡 JSON | object，`chara_card_*` spec、嵌套 data 或 V1 name/description/first_mes 等结构 | 保留未知字段；不是任意 JSON 对象都能导入 | `Services/SillyTavernImporter.swift: isCharacterCard` |
+| 角色卡 JSON | object，`chara_card_*` spec、嵌套 data 或 V1 name/description/first_mes 等结构 | 保留未知字段。脚本与变量兼容 `extensions.tavern_helper` 对象和键值对数组 | `Services/SillyTavernImporter.swift: isCharacterCard`、`HelperExtensionTable` |
 | 角色卡 PNG | PNG `tEXt` 中 Base64 `ccv3` 或 `chara` JSON object | ccv3 优先；只识别实现的 tEXt 形态，普通图片/非相应元数据会拒绝 | `Services/PNGCardMetadataExtractor.swift: extract` |
 | 预设 JSON | prompts/temperature/temp/top_p/chat_completion_source/max_tokens/max_new_tokens/instruct 等结构标记 | 导入分类支持不等同所有生成字段已被原生模型请求消费 | `SillyTavernImporter.isPreset/apiFamily` |
 | 设置、主题、世界书、人设卡 JSON | 设置以 main_api/extension_settings/world_info_settings 识别；主题以受支持颜色/theme/type等标记；世界书以 entries；人设卡以 personas/persona/persona_description/spec或对应字段识别 | 仅代码明确分类，保留 raw；用户从人设卡入口导入角色卡时可转为人设卡；不是聊天 JSONL/任意备份导入入口 | `SillyTavernImporter.classify/isPersonaDocument`；`Services/AppStore+Import.swift: importData` |

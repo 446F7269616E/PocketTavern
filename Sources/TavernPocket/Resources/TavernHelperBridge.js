@@ -575,6 +575,7 @@
     if (!entries) return;
     const next = entries.filter(entry => entry.listener !== listener);
     if (next.length) listeners.set(event, next); else listeners.delete(event);
+    if (String(event).startsWith('tp-script-button:')) refreshComposerActions();
   };
   const on = (event, listener, position, once = false) => {
     if (typeof listener !== 'function') throw new TypeError(tr("事件监听器必须是函数"));
@@ -585,6 +586,7 @@
       const entry = existing || {listener, once, scriptID:effectiveScriptID()};
       position === 'first' ? next.unshift(entry) : next.push(entry);
       listeners.set(event, next);
+      if (String(event).startsWith('tp-script-button:')) refreshComposerActions();
     }
     // A window action may register after a module import or jQuery-ready
     // callback. Retry only an explicit pending native open request.
@@ -995,7 +997,15 @@
     const descriptor = previous?.value === value && !previous.remote && previous.descriptor || describeGlobal(name,value);
     globalBindings.set(name, {value, scriptID:owner || previous?.scriptID || null, remote:false, descriptor});
     bindGlobal(name, value);
+    if (name === 'Mvu') for (const frame of trustedWindows()) frame.__tpRefreshComposerActions?.();
     await request('globalPublish', descriptor);
+  };
+  if (isTop && mode === 'scriptOverlay') window.__tpRestoreScriptGlobals = async () => {
+    for (const {remote,scriptID,descriptor} of globalBindings.values()) {
+      if (remote || descriptor?.documentID !== documentID || !scriptID
+          || !window.__tpManagedScripts?.some(script => script.id === scriptID)) continue;
+      await requestOwned(scriptID,'globalPublish',descriptor).catch(report);
+    }
   };
   const remoteGlobal = descriptor => {
     if (!descriptor?.name || descriptor.documentID === documentID || stopped) return;
@@ -1075,11 +1085,30 @@
     await ready;
     if (name === 'Mvu') await waitMvuData();
   };
+  let reportedActions = [];
+  const composerActions = scriptID => {
+    const binding = globalBindings.get('Mvu');
+    if (!managedScript || binding?.remote || binding?.scriptID !== scriptID
+        || !['getMvuData','replaceMvuData'].every(method =>
+          binding.descriptor?.methods.some(path => path.length === 1 && path[0] === method))) return [];
+    return ['重新处理变量','重新读取初始变量'].filter(name =>
+      listeners.get(`tp-script-button:${JSON.stringify([scriptID,name])}`)?.length);
+  };
+  const refreshComposerActions = () => {
+    if (stopped || !managedScript) return;
+    const actions = composerActions(managedScript.id);
+    if (actions.length === reportedActions.length && actions.every((name,index) => name === reportedActions[index])) return;
+    reportedActions = actions;
+    const script = state.scripts?.find(item => item.id === managedScript.id);
+    if (script) request('scriptButtons',script.button?.buttons || [],actions).catch(report);
+  };
+  if (managedScript) window.__tpRefreshComposerActions = refreshComposerActions;
   const setButtons = buttons => {
     if (!Array.isArray(buttons) || buttons.some(button => typeof button.name !== 'string' || typeof button.visible !== 'boolean')) throw new TypeError(tr("脚本按钮需要 name 和 visible"));
     const script = currentScript();
     script.button = {...script.button, buttons:clone(buttons)};
-    request('scriptButtons', buttons).catch(report);
+    reportedActions = composerActions(script.id);
+    request('scriptButtons', buttons, reportedActions).catch(report);
   };
   // The native snapshot exposes only the currently loaded preset.
   const presetReads = window.top.__tpPresetReads ||= new WeakMap();
@@ -1120,6 +1149,7 @@
       return value;
     });
   };
+  let receivedReply;
   const messageAccess = {
     identity(message) { return {uuid:message.uuid,variant_uuid:message.variant_uuid}; },
     read(range = '0-{{lastMessageId}}', options = {}) {
@@ -1151,6 +1181,11 @@
       const patches = rows.map(row => {
         const message = state.messages[messageIndex(row.message_id)], projected = projectPendingMessage(message);
         const patch = {...clone(row),message_uuid:message.uuid,message_variant_uuid:message.variant_uuid};
+        delete patch.received_message_baseline;
+        if (typeof row.message === 'string' && receivedReply?.uuid === message.uuid
+            && receivedReply.variantUUID === message.variant_uuid) {
+          patch.received_message_baseline = message.message;
+        }
         for (const [field,baseline] of [['data','variable_baseline'],['swipes_data','swipes_data_baseline']]) {
           if (Object.hasOwn(row,field)) patch[baseline] = clone(projected[field] ?? (field === 'data' ? {} : []));
         }
@@ -1458,9 +1493,13 @@
     eventMakeLast: (event, listener) => on(event, listener, 'last'),
     eventOnce: (event, listener) => on(event, listener, undefined, true),
     eventRemoveListener: remove,
-    eventClearEvent: event => listeners.delete(event),
+    eventClearEvent(event) {
+      const removed = listeners.delete(event);
+      if (removed && String(event).startsWith('tp-script-button:')) refreshComposerActions();
+      return removed;
+    },
     eventClearListener(listener) { for (const event of [...listeners.keys()]) remove(event, listener); },
-    eventClearAll: () => listeners.clear(),
+    eventClearAll() { listeners.clear(); refreshComposerActions(); },
     eventEmit: emit,
     eventEmitAndWait: (event, ...args) => { emit(event, ...args).catch(report); },
     errorCatched: fn => (...args) => { try { const result = fn(...args); return result && typeof result.then === 'function' ? result.catch(report) : result; } catch (error) { report(error); } },
@@ -2071,6 +2110,7 @@
       characters:clone(state.characters || [])
     };
     return {...snapshotHostFields(),...hostMethods,...contextMethods,
+      chatId:state.runtimeSurface === 'preset' ? undefined : state.chatID, groupId:null,
       powerUserSettings:themeContext.powerUserSettings,chatCompletionSettings:hostContext.chatCompletionSettings,
       eventSource:{on,once:helpers.eventOnce,off:remove,removeListener:remove,emit},eventTypes:tavern_events,
       ...popupSurface(),...directory};
@@ -2400,7 +2440,11 @@
         await window.top.__tpEmitNativeOwner?.(local.scriptID,...delivery);
         delivery = currentNativeDelivery(entry);
       }
-      if (!stopped && delivery) await emitLocal(...delivery);
+      if (!stopped && delivery) {
+        receivedReply = delivery[0] === tavern_events.MESSAGE_RECEIVED ? entry.identity : undefined;
+        try { await emitLocal(...delivery); }
+        finally { receivedReply = undefined; }
+      }
       await flushWrites();
     } finally { endLifecycle(); }
   };
@@ -2653,6 +2697,12 @@
   let backgroundInitializationRequested = window.top.__tpBackgroundInitializationRequested === true;
   window.__tpSetScripts = scripts => {
     if (!isTop || !['scriptHost', 'scriptOverlay'].includes(mode)) return;
+    // Composer geometry can arrive at document start. startDocument mounts
+    // the latest catalogue once the parser has created the body.
+    if (!document.body) {
+      window.__tpManagedScripts = scripts;
+      return;
+    }
     const wanted = new Map(scripts.map(script => [script.id, script]));
     for (const script of window.__tpManagedScripts || []) {
       if (wanted.get(script.id)?.content !== script.content) {
@@ -2663,7 +2713,7 @@
     window.__tpManagedScripts = scripts;
     syncScriptHost();
     for (const [id, entry] of scriptFrames) {
-      if (!wanted.has(id) || entry.source !== wanted.get(id).content) {
+      if (!entry.frame.isConnected || !wanted.has(id) || entry.source !== wanted.get(id).content) {
         pendingFloatingWindows.delete(id);
         try { entry.frame.contentWindow.dispatchEvent(new Event('pagehide')); } catch (_) {}
         window.__tpPopupAPI?.disposeOwners?.([id]);
@@ -2684,9 +2734,9 @@
       frame.hidden = mode !== 'scriptOverlay';
       const defaults = [...document.querySelectorAll('style[data-tp-default-style],style[data-tp-theme-variables],style[data-tp-custom-style]')].map(style => style.outerHTML).join('');
       frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">' + defaults + '<style>html,body{min-height:100%;background:transparent!important}#tp-content:empty{display:none}</style></head><body><div id="tp-content"></div></body></html>';
-      scriptFrames.set(script.id, {frame, source:script.content});
       window.__tpOverlayRuntime?.add?.(script.id, frame);
       document.body.append(frame);
+      scriptFrames.set(script.id, {frame, source:script.content});
     }
     window.__tpOverlayRuntime?.refresh?.();
     window.__tpReportFloatingWindows?.();

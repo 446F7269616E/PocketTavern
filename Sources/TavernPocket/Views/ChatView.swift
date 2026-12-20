@@ -40,9 +40,7 @@ struct ChatView: View {
             }
             .overlay {
                 if let conversation {
-                    // This native container is inert until a user invokes a script
-                    // action. Opening the chat must not create a hidden browser.
-                    CharacterScriptOverlay(conversationID: conversation.id, characterID: conversation.characterID, windowSession: scriptWindows)
+                    CharacterScriptOverlay(conversationID: conversation.id, windowSession: scriptWindows)
                         .id(conversation.id)
                 }
             }
@@ -129,6 +127,9 @@ struct ChatView: View {
             }
         }
         ToolbarItem(placement: .topBarTrailing) { quickTool(trailing) }
+        if #available(iOS 26.0, *) {
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+        }
         if #available(iOS 27.0, *) {
             ToolbarOverflowMenu {
                 ChatToolSections { quickTool($0) }
@@ -175,9 +176,7 @@ struct ChatView: View {
                 }
                 .font(.subheadline.weight(.medium))
                 .lineLimit(1)
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
+                .chatCapsuleControls()
                 .frame(minHeight: 44)
                 .padding(.bottom, 6)
             }
@@ -248,7 +247,8 @@ struct ChatView: View {
     private var composer: some View {
         VStack(spacing: 8) {
             if let conversation {
-                if let character { CharacterScriptActionBar(conversationID: conversation.id, characterID: character.id) }
+                ChatScriptActionBar(conversationID: conversation.id)
+                    .id(conversation.id)
             }
             ChatComposerInput(conversationID: conversation?.id)
         }
@@ -311,6 +311,14 @@ struct ChatView: View {
         }
     }
 
+}
+
+extension View {
+    func chatCapsuleControls() -> some View {
+        buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .controlSize(.small)
+    }
 }
 
 private struct ChatNavigationTitle: View {

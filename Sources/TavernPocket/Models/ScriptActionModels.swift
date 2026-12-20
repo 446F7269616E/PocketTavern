@@ -1,5 +1,16 @@
 import Foundation
 
+nonisolated struct ComposerScriptAction: Identifiable, Sendable {
+    struct ID: Hashable, Sendable {
+        let scriptID: String
+        let name: String
+    }
+    var id: ID { ID(scriptID: scriptID, name: name) }
+    let scriptID: String
+    let scriptName: String
+    let name: String
+}
+
 /// The resolved text of a script injection, with no WebKit objects or callbacks.
 nonisolated struct ScriptPromptInjection: Sendable {
     enum Position: String, Sendable {

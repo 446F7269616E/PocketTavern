@@ -183,9 +183,13 @@ enum AuthoredContentChanges {
     }
 
     private static func addsScripts(to updated: JSONValue?, from original: JSONValue?, scope: ScriptScope) -> Bool {
-        for path in [["tavern_helper", "scripts"], ["TavernHelper_scripts"]] {
-            let previous = original?.value(at: path)?.arrayValue ?? []
-            let proposed = updated?.value(at: path)?.arrayValue ?? []
+        func trees(_ extensions: JSONValue?, legacy: Bool) -> [JSONValue] {
+            let path = legacy ? ["TavernHelper_scripts"] : HelperExtensionTable(extensions: extensions).scriptsPath
+            return extensions?.value(at: path)?.arrayValue ?? []
+        }
+        for legacy in [false, true] {
+            let previous = trees(original, legacy: legacy)
+            let proposed = trees(updated, legacy: legacy)
             guard proposed != previous else { continue }
             let existing = TavernScript.flattened(from: previous, scope: scope)
             let scripts = TavernScript.flattened(from: proposed, scope: scope)

@@ -2,64 +2,76 @@ import SwiftUI
 
 /// Script controls share the composer's content margins and adapt independently
 /// from the input state, so typing never rebuilds the script action catalogue.
-struct CharacterScriptActionBar: View {
+struct ChatScriptActionBar: View {
     @Environment(AppStore.self) private var store
+    private static let inlineLimit = 2
     let conversationID: UUID
-    let characterID: UUID
 
     private var execution: ScriptActionExecutionController {
         .shared(store: store, context: .init(conversationID: conversationID))
     }
 
-    private struct Action: Identifiable {
-        let id: String
-        let scriptID: String
-        let scriptName: String
-        let name: String
-    }
-
-    private var actions: [Action] {
-        guard store.runtimeConfiguration.enabled, store.runtimeConfiguration.runScripts else { return [] }
-        let controls = HelperScriptControls.shared(store: store)
-        return store.activeCharacterScripts(conversationID: conversationID, characterID: characterID).flatMap { script in
-            guard script.raw["button"]?["enabled"]?.boolValue != false
-                || controls.hasButtonOverride(scriptID: script.id, conversationID: conversationID) else { return [Action]() }
-            return controls.buttons(for: script, conversationID: conversationID).enumerated().compactMap { index, button in
-                guard button["visible"]?.boolValue == true, let name = button["name"]?.stringValue,
-                      !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-                return Action(id: "\(script.id):\(index)", scriptID: script.id, scriptName: script.name, name: name)
-            }
-        }
-    }
-
     var body: some View {
-        let entries = actions
+        let entries = store.composerScriptActions(conversationID: conversationID)
         let execution = self.execution
+        let overflow = entries.dropFirst(Self.inlineLimit)
         VStack(spacing: 8) {
             if !entries.isEmpty {
-                FullWidthCapsuleLayout(spacing: 8) {
-                    ForEach(entries) { action in
-                        Button { _ = execution.perform(scriptID: action.scriptID, name: action.name) } label: {
-                            HStack(spacing: 6) {
-                                if execution.isRunning(scriptID: action.scriptID, name: action.name) {
-                                    ProgressView().controlSize(.mini).accessibilityHidden(true)
+                HStack(spacing: 8) {
+                    ForEach(entries.prefix(Self.inlineLimit)) { action in
+                        actionButton(action, execution: execution, compact: entries.count > 1)
+                    }
+                    if !overflow.isEmpty {
+                        Menu {
+                            ForEach(overflow) { action in
+                                Button {
+                                    _ = execution.perform(scriptID: action.scriptID, name: action.name)
+                                } label: {
+                                    Text(verbatim: action.name)
+                                    Text(verbatim: action.scriptName)
                                 }
-                                Text(action.name)
-                                    .multilineTextAlignment(.center)
-                                    .fixedSize(horizontal: false, vertical: true)
                             }
+                        } label: {
+                            Image(systemName: "ellipsis")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(minWidth: 22)
                         }
-                        .buttonStyle(CompactScriptButtonStyle(tint: store.theme.accent))
+                        .menuOrder(.fixed)
+                        .menuIndicator(.hidden)
+                        .frame(minWidth: 44, minHeight: 44)
                         .disabled(execution.isRunning)
-                        .accessibilityLabel(String(localized: "\(action.scriptName)，\(action.name)"))
+                        .accessibilityLabel(String(localized: "更多"))
+                        .accessibilityValue(Text(verbatim: String(overflow.count)))
                     }
                 }
-                .frame(maxWidth: .infinity)
+                .chatCapsuleControls()
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .accessibilityElement(children: .contain)
-                .accessibilityLabel(String(localized: "角色脚本操作"))
+                .accessibilityLabel(String(localized: "脚本按钮"))
             }
             ScriptActionFeedbackView(execution: execution)
         }
+    }
+
+    private func actionButton(_ action: ComposerScriptAction, execution: ScriptActionExecutionController, compact: Bool) -> some View {
+        Button { _ = execution.perform(scriptID: action.scriptID, name: action.name) } label: {
+            HStack(spacing: 6) {
+                if execution.isRunning(scriptID: action.scriptID, name: action.name) {
+                    ProgressView().controlSize(.mini).accessibilityHidden(true)
+                }
+                Text(verbatim: action.name)
+                    .lineLimit(compact ? 1 : nil)
+                    .minimumScaleFactor(0.85)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.footnote.weight(.medium))
+            .frame(maxWidth: .infinity)
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .disabled(execution.isRunning)
+        .accessibilityLabel(String(localized: "\(action.scriptName)，\(action.name)"))
     }
 }
 
@@ -110,74 +122,6 @@ struct ScriptActionFeedbackView: View {
         case .warning: "exclamationmark.triangle"
         case .failed: "exclamationmark.circle"
         case .noHandler: "questionmark.circle"
-        }
-    }
-}
-
-/// The visible capsule stays compact while the label's hit area remains 44 pt.
-private struct CompactScriptButtonStyle: ButtonStyle {
-    let tint: Color
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.footnote.weight(.medium))
-            .foregroundStyle(tint)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 7)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(tint.opacity(configuration.isPressed ? 0.2 : 0.1), in: Capsule())
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
-    }
-}
-
-/// Each row fills its proposed width, including a partially filled last row.
-/// Labels and Dynamic Type determine capacity; every button in a row is equal.
-private struct FullWidthCapsuleLayout: Layout {
-    let spacing: CGFloat
-
-    private struct Row {
-        let range: Range<Int>
-        let width: CGFloat
-        let height: CGFloat
-    }
-
-    private func rows(width: CGFloat, subviews: Subviews) -> [Row] {
-        guard !subviews.isEmpty else { return [] }
-        let idealWidth = subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 96
-        let minimumWidth = max(96, min(width, idealWidth))
-        let capacity = max(1, min(subviews.count, Int((width + spacing) / (minimumWidth + spacing))))
-        var remainingRows = Int(ceil(Double(subviews.count) / Double(capacity)))
-        var start = 0
-        var result: [Row] = []
-        while start < subviews.count {
-            let count = Int(ceil(Double(subviews.count - start) / Double(remainingRows)))
-            let itemWidth = max(0, (width - spacing * CGFloat(count - 1)) / CGFloat(count))
-            let range = start..<(start + count)
-            let height = range.map { subviews[$0].sizeThatFits(.init(width: itemWidth, height: nil)).height }.max() ?? 44
-            result.append(Row(range: range, width: itemWidth, height: height))
-            start += count
-            remainingRows -= 1
-        }
-        return result
-    }
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let idealWidth = subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
-        let proposed = proposal.width ?? idealWidth
-        let width = proposed.isFinite ? max(0, proposed) : idealWidth
-        let rows = rows(width: width, subviews: subviews)
-        return CGSize(width: width, height: rows.reduce(0) { $0 + $1.height } + spacing * CGFloat(max(0, rows.count - 1)))
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var y = bounds.minY
-        for row in rows(width: bounds.width, subviews: subviews) {
-            for (column, index) in row.range.enumerated() {
-                subviews[index].place(at: CGPoint(x: bounds.minX + CGFloat(column) * (row.width + spacing), y: y),
-                                      proposal: .init(width: row.width, height: row.height))
-            }
-            y += row.height + spacing
         }
     }
 }

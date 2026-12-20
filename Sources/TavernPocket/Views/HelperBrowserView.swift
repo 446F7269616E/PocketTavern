@@ -627,6 +627,10 @@ struct HelperBrowserView: UIViewRepresentable {
             resumeRuntimeFailed = false
             isAwaitingResourceConsent = false
             HelperExternalResourceConsent.shared.cancel(documentID: documentID)
+            if let store = bridge.store {
+                HelperScriptControls.shared(store: store).removeButtons(conversationID: bridge.context.conversationID,
+                                                                       documentID: documentID)
+            }
             removeFloatingWindowReport()
             resourceExporter.invalidate()
             resourceNetworking.cancelAll()
@@ -921,7 +925,12 @@ struct HelperBrowserView: UIViewRepresentable {
                 self.session = session
                 subscription = session.subscribe { [weak self] delivery in self?.queueSnapshot(delivery) }
             }
-            if eventSubscription == nil { registerEventObservation() }
+            if eventSubscription == nil {
+                registerEventObservation()
+                if isReady, mode == "scriptOverlay" {
+                    webView?.evaluateJavaScript(documentScript("void window.__tpRestoreScriptGlobals?.()"), completionHandler: nil)
+                }
+            }
         }
 
         private func registerEventObservation() {
@@ -2521,12 +2530,9 @@ nonisolated private struct HelperMessageIdentity: Equatable {
 }
 
 struct HelperScriptHost: View {
-    @Environment(AppStore.self) private var store
     let conversationID: UUID
     var body: some View {
-        if let characterID = store.state.conversations.first(where: { $0.id == conversationID })?.characterID {
-            CharacterScriptOverlay(conversationID: conversationID, characterID: characterID)
-        }
+        CharacterScriptOverlay(conversationID: conversationID)
     }
 }
 

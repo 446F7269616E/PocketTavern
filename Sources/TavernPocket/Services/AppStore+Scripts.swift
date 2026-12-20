@@ -175,13 +175,22 @@ extension AppStore {
         return ""
     }
 
-    /// The chat action strip belongs to the card itself. Runtime scripts from
-    /// global settings, presets or separately installed plugins are not card actions.
+    func composerScriptActions(conversationID: UUID) -> [ComposerScriptAction] {
+        guard state.selectedConversationID == conversationID else { return [] }
+        let scripts = availableRuntimeScripts(context: .init(conversationID: conversationID))
+        let controls = HelperScriptControls.shared(store: self)
+        let ordered = scripts.filter { $0.id.hasPrefix("character:") } + scripts.filter { !$0.id.hasPrefix("character:") }
+        return ordered.flatMap { script in
+            controls.composerButtonNames(for: script, conversationID: conversationID).map {
+                ComposerScriptAction(scriptID: script.id, scriptName: script.name, name: $0)
+            }
+        }
+    }
+
     func activeCharacterScripts(conversationID: UUID, characterID: UUID) -> [TavernScript] {
         guard state.selectedConversationID == conversationID,
-              state.selectedCharacterID == characterID,
               state.conversations.contains(where: { $0.id == conversationID && $0.characterID == characterID }) else { return [] }
-        return currentRuntimeScriptProjection().characterRunnable
+        return runtimeScriptProjection(conversationID: conversationID).characterRunnable
     }
 
     func activePresetScripts(presetID: UUID) -> [TavernScript] {
