@@ -1,5 +1,17 @@
 # 变更记录 / Changelog
 
+## [1.0.1](https://github.com/446F7269616E/PocketTavern/releases/tag/v1.0.1) · 2026-12-20
+
+- 完整版修复部分聊天脚本未加载、MVU 变量未初始化或回复后未自动更新的问题。兼容旧版角色卡的脚本配置。
+- 完整版在输入框上方直接显示前两个扩展操作，其余操作可从「更多」菜单选择。按钮沿用顶部资源按钮的深浅色样式。
+- 聊天右侧快捷工具与「更多」菜单分开显示。更新中英文产品文档。
+
+### English
+
+- Fixed chat scripts failing to load and MVU variables failing to initialize or update after replies in the full edition. Added support for older character script settings.
+- The full edition shows the first two extension actions above the composer and puts the rest in **More**. Buttons match the resource controls in light and dark modes.
+- Separated the chat shortcut from the **More** menu in the navigation bar. Updated the English and Simplified Chinese guides.
+
 ## [1.0.0](https://github.com/446F7269616E/PocketTavern/releases/tag/v1.0.0) · 2026-12-17
 
 - 在“数据管理”中[导出和导入整库 ZIP 备份](docs/zh-Hans/DataStorage.md)。运行日志和生成日志支持单条或多选导出。
