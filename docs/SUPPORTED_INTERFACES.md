@@ -235,7 +235,7 @@ onClosing 的 falsy 返回按当前契约否决关闭。Popup DOM 与脚本所�
 | `saveHostExtensionSettings`、`setLorebookSettings`、`setTheme` | 扩展、世界书配置和主题补丁 |
 | `getWorldbook`、`getLorebookEntries`、`getCharacter`、`loadWorldInfo` | 按需只读；后者返回原格式世界书而非 Helper 条目数组 |
 | `generate`、`generateRaw`、`triggerSlash`、`substitudeMacros` | 已实现生成/命令/原生宏路径 |
-| `scriptButtons`、`floatingWindows` | 当前脚本按钮覆盖与窗口发现。聊天输入框汇总角色、全局、当前预设和插件来源的 Helper 脚本按钮，前两项常显，其余操作通过系统弹出菜单调用。工具栏分隔和按钮背景沿用原有执行接口。内部按钮报告可携带当前 MVU 发布者实际注册的两项操作，公开 Helper 签名不变 |
+| `scriptButtons`、`floatingWindows` | 当前脚本按钮覆盖与窗口发现。聊天输入框汇总角色、全局、当前预设和插件来源的 Helper 脚本按钮，前两项常显，其余操作通过系统弹出菜单调用。聊天快捷工具独立显示，预设悬浮窗入口位于预设页左上角，窗口发现条件与执行接口不变。内部按钮报告可携带当前 MVU 发布者实际注册的两项操作，公开 Helper 签名不变 |
 | `eventDispatch`、`eventEmit`、`globalPublish`、`globalLookup`、`globalInvoke`、`globalUnpublish`、`log` | 会话事件、全局发布/RPC/撤销、日志；预设白名单另接受 `emitEvent` |
 | `getPresetNames`、`getLoadedPresetName`、`getScriptTrees`、`getTavernRegexes` | 独立预设的原生白名单读取分支；浏览器公开入口通常直接读快照 |
 

@@ -28,7 +28,7 @@ Turn on **Developer Mode** under **Settings → Developer Options** to edit exis
 
 1. Open **Plugins** and use the add button to import a file, or enter a source address under **Script Management → Import from URL**.
 2. Check the source and permissions before enabling trusted content. Manage scripts and rules by character, preset, global library, or plugin.
-3. Buttons above the input field come from character, global, preset, and plugin scripts active in this chat. The first two actions appear side by side. Tap **More** to choose any remaining action from the pop-up menu. Open the floating window from the chat toolbar or a preset’s own window from **Presets**. To stop using a script, disable it in Script Management.
+3. Buttons above the input field come from character, global, preset, and plugin scripts active in this chat. The first two actions appear side by side. Tap **More** to choose any remaining action from the pop-up menu. Open the floating window from the chat toolbar. For a preset with a floating window, select it in **Presets** and tap the window button in the upper left. To stop using a script, disable it in Script Management.
 
 Once loaded, a character’s MVU script processes new replies using the card’s rules. When the script registers the corresponding actions, use the buttons above the input field to reload initial variables or reprocess the latest message. Cards that load remote scripts need permission to load external resources.
 

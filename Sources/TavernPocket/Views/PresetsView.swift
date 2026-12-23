@@ -52,7 +52,7 @@ struct PresetsView: View {
         }
         .navigationTitle(String(localized: "预设"))
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .topBarLeading) {
                 if let presetID = presentation.selectedID {
                     PresetScriptWindowControl(presetID: presetID, windowSession: scriptWindows)
                 }

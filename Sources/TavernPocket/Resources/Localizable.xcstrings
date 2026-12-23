@@ -5332,6 +5332,7 @@
       }
     },
     "启用已导入的内容？" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6251,6 +6252,7 @@
       }
     },
     "导入的 JavaScript 脚本" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9586,6 +9588,7 @@
       }
     },
     "无法创建 JavaScript 运行环境。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9606,6 +9609,7 @@
       }
     },
     "无法创建插件 JavaScript 环境。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11131,6 +11135,7 @@
       }
     },
     "标准 SillyTavern 模块已转为本机数据扩展；使用同步事件和数据接口。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11577,6 +11582,7 @@
       }
     },
     "正在下载" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11861,7 +11867,6 @@
       }
     },
     "此 JSON 没有可导入的正则规则。" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11872,6 +11877,7 @@
       }
     },
     "此 JSON 没有可导入的脚本或正则规则。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -14330,6 +14336,7 @@
       }
     },
     "脚本不是 UTF-8 文本。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -14350,6 +14357,7 @@
       }
     },
     "脚本使用了原生沙箱未开放的浏览器能力。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -14461,6 +14469,7 @@
       }
     },
     "脚本已运行。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -14521,6 +14530,7 @@
       }
     },
     "脚本未启用或没有内容。" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

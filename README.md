@@ -4,6 +4,8 @@
 
 Pocket Tavern is a **free and open-source local tool for prompt engineering** on iPhone and iPad running iOS or iPadOS 18 or later. You can quickly add, use, and test large language model (LLM) APIs, refine prompts in conversation, and compare replies across models.
 
+![The City Greenhouse chat in Pocket Tavern on iPad, the iPhone Duo outer display, and iPhone](docs/assets/pocket-tavern-devices.png)
+
 **Pocket Tavern itself provides no generative AI (AIGC) services or LLM APIs. To use all features, you need to add your own API connections.**
 
 **Please follow the [Pocket Tavern Terms of Use](docs/en/Terms.md), the user agreement of each model provider you connect to, and the applicable laws and regulations in your country or region.**

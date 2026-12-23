@@ -4,6 +4,8 @@
 
 Pocket Tavern 是一款**完全免费、开源的本地提示词工程工具**，适用于运行 iOS 或 iPadOS 18 及以上版本的 iPhone 和 iPad。您可以快速添加、使用和测试大语言模型（LLM）API，在对话中调整提示词，比较不同模型的回复。
 
+![Pocket Tavern 在 iPad、iPhone Duo 外屏和 iPhone 上展示同一段「城市花房」对话](docs/assets/pocket-tavern-devices.png)
+
 **本应用本身不提供任何 AIGC 服务或 LLM API。要使用应用的全部功能，您需要自行导入相应的 API 配置。**
 
 **使用时，请遵守 [Pocket Tavern 使用条款](docs/zh-Hans/Terms.md)、您自行接入的各模型服务商的用户协议，以及您所在国家或地区的适用法律法规。**

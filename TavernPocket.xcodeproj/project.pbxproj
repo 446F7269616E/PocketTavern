@@ -1144,6 +1144,7 @@
 			buildSettings = {
 				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) ejs-3.1.10.js ejs-utils-3.1.10.js";
 				INFOPLIST_KEY_CFBundleDisplayName = "Pocket Tavern";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				POCKET_TAVERN_EDITION = AppStore;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kunruichen.tavernpocket.storepreview;
 			};
@@ -1155,6 +1156,7 @@
 			buildSettings = {
 				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) ejs-3.1.10.js ejs-utils-3.1.10.js";
 				INFOPLIST_KEY_CFBundleDisplayName = "Pocket Tavern";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				POCKET_TAVERN_EDITION = AppStore;
 			};
 			name = "Store Release";

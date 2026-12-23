@@ -120,16 +120,14 @@ struct ChatView: View {
     private func chatToolbar(for conversation: Conversation) -> some ToolbarContent {
         let leading = resolvedTool(store.chatTools.leading, fallback: .latest)
         let trailing = resolvedTool(store.chatTools.trailing, fallback: .automatic)
-        ToolbarItem(placement: .topBarLeading) { quickTool(leading) }
+        toolbarShortcut(leading, placement: .topBarLeading)
         if !showsTitleInContent {
             ToolbarItem(placement: .principal) {
                 conversationMenu(for: conversation)
+                    .padding(.horizontal, 8)
             }
         }
-        ToolbarItem(placement: .topBarTrailing) { quickTool(trailing) }
-        if #available(iOS 26.0, *) {
-            ToolbarSpacer(.fixed, placement: .topBarTrailing)
-        }
+        toolbarShortcut(trailing, placement: .topBarTrailing)
         if #available(iOS 27.0, *) {
             ToolbarOverflowMenu {
                 ChatToolSections { quickTool($0) }
@@ -143,6 +141,19 @@ struct ChatView: View {
                 }
                 .menuOrder(.fixed)
             }
+        }
+    }
+
+    @ToolbarContentBuilder
+    private func toolbarShortcut(_ tool: ChatQuickTool, placement: ToolbarItemPlacement) -> some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: placement) {
+                quickTool(tool)
+                    .buttonStyle(ChatShortcutButtonStyle())
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: placement) { quickTool(tool) }
         }
     }
 
@@ -321,6 +332,24 @@ extension View {
     }
 }
 
+@available(iOS 26.0, *)
+private struct ChatShortcutButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .labelStyle(.iconOnly)
+            .font(.title2)
+            .imageScale(.medium)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .foregroundStyle(.tint)
+            .opacity(isEnabled ? 1 : 0.4)
+            .frame(width: 44, height: 44)
+            .contentShape(Circle())
+            .glassEffect(.regular.interactive(), in: .circle)
+    }
+}
+
 private struct ChatNavigationTitle: View {
     let title: String
     let character: ImportedCharacter?
@@ -337,6 +366,7 @@ private struct ChatNavigationTitle: View {
                     Image(systemName: "chevron.down")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        .fixedSize()
                         .accessibilityHidden(true)
                 }
                 if let character {
@@ -344,6 +374,8 @@ private struct ChatNavigationTitle: View {
                 }
             }
             .lineLimit(1)
+            .allowsTightening(true)
+            .minimumScaleFactor(0.85)
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)

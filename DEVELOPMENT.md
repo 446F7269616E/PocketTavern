@@ -38,6 +38,8 @@
 
 版本对照见[兼容性说明](docs/zh-Hans/Compatibility.md)，实现入口见 [AppEdition](Sources/TavernPocket/Models/TavernHelperModels.swift) 和 [Config](Config/)。
 
+商店版的 `Store Debug` 和 `Store Release` 在应用目标中设置 `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO`，由 Xcode 在生成的 Info.plist 中声明仅使用豁免加密。引入新的加密实现或第三方依赖时需复核该声明。完整版沿用原配置。
+
 ## 功能模块目录
 
 [应用与导航](#应用与导航) · [工程与协作](#工程与协作) · [数据与导入](#数据与导入) · [持久化与恢复](#持久化与恢复) · [编辑与诊断](#编辑与诊断) · [会话与滚动](#会话与滚动) · [会话缓存](#会话缓存) · [提示与消息](#提示与消息) · [模型与语音](#模型与语音) · [生成生命周期](#生成生命周期) · [网页与脚本](#网页与脚本) · [插件与资源](#插件与资源) · [布局与主题](#布局与主题)

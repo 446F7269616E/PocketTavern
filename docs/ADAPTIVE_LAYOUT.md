@@ -14,7 +14,7 @@
 
 聊天列表使用通栏 plain 样式并保留分栏选择，导入和新建操作分居左右。展开到常规宽度时同步列表高亮，保留系统返回时选定的紧凑列。删除当前聊天后恢复列表。有可用会话但未选中时，详情显示选择提示和新建按钮。无会话时显示空态。
 
-系统标签位于顶部时，`ChatView` 把会话标题、角色名与头像放在详情快捷区顶部，其他布局使用导航栏中央标题项。返回、分栏按钮与左右快捷工具由系统排列。iOS 26 起，右侧快捷工具与「更多」之间使用 `ToolbarSpacer(.fixed, placement: .topBarTrailing)` 分隔系统背景。iOS 27 起 `ToolbarOverflowMenu` 将更多操作与空间不足时收起的工具放进同一菜单，旧系统保留独立菜单。[Apple 工具栏指南](https://developer.apple.com/design/human-interface-guidelines/toolbars) · [iPhone Duo 工具栏](https://developer.apple.com/videos/play/tech-talks/111462/)
+系统标签位于顶部时，`ChatView` 把会话标题、角色名与头像放在详情快捷区顶部，其他布局使用导航栏中央标题项。导航栏中央标题两侧各留 8 点，长标题可收紧字距并缩至 85%，保留菜单箭头。返回、分栏按钮与左右快捷工具由系统排列。iOS 26 起，左右快捷工具分别通过 [sharedBackgroundVisibility(.hidden)](https://developer.apple.com/documentation/swiftui/toolbarcontent/sharedbackgroundvisibility(_:)) 退出共享背景分组，由 `ChatShortcutButtonStyle` 提供直径 44 点、图标居中的独立圆形玻璃按钮。iOS 27 起 `ToolbarOverflowMenu` 将更多操作与空间不足时收起的工具放进同一菜单，旧系统保留独立菜单。[Apple 工具栏指南](https://developer.apple.com/design/human-interface-guidelines/toolbars) · [iPhone Duo 工具栏](https://developer.apple.com/videos/play/tech-talks/111462/)
 
 两种标题布局共用会话管理菜单。「更多」和快捷工具设置共用[分组清单](NAVIGATION_AND_SETTINGS.md#更多菜单与快捷工具)。快捷区的预设、API 连接和角色资源与消息共用可读宽度。模型按钮打开连接面板。聊天底色和壁纸延伸至系统栏下方，快捷区材质只向顶部扩展，输入区底色只向底部扩展。两侧的非对称安全区由系统保留，Duo 竖向工具栏下方显示连续的聊天背景。[Apple 背景与安全区](https://developer.apple.com/documentation/swiftui/adding-a-background-to-your-view)
 
